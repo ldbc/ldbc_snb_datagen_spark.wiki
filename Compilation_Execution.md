@@ -11,45 +11,48 @@ The LDBC data generator is configured by means of the params.ini file, which is 
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-| scaleFactor | 1       | The scale factor of the data to generate. Possible values are: 1, 3, 10, 30, 100, 300 and 1000|
-| serializer  | csv     | The format of the output data. Options are: csv, csv_merge_foreign, ttl|
-| compressed  | false   | Specifies to compress the output data in gzip. |
-| outputDir   | ./      | Specifies the folder to output the data.|
-| updateStreams | false  | Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static |
-| numThreads  | 1 | Sets the number of threads to use. Only works for pseudo-distributed mode |
+|  ldbc.snb.datagen.scaleFactor | 1       | The scale factor of the data to generate. Possible values are: 1, 3, 10, 30, 100, 300 and 1000|
+|  ldbc.snb.datagen.serializer.personSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer | The class to serialize the persons and knows relationships of the network|
+|  ldbc.snb.datagen.serializer.invariantSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer | The class to serialize the persons and knows relationships of the network|
+|  ldbc.snb.datagen.serializer.personActivitySerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer | The class to serialize the persons and knows relationships of the network|
+|  ldbc.snb.datagen.serializer.compressed  | false   | Specifies to compress the output data in gzip. |
+|  ldbc.snb.datagen.serializer.outputDir   | ./      | Specifies the folder to output the data.|
+| ldbc.snb.datagen.serializer.updateStreams | false  | Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static |
+| ldbc.snb.datagen.numThreads  | 1 | Sets the number of threads to use. Only works for pseudo-distributed mode |
    
 IMPORTANT: If you want to generate a network with a specific number of persons, years and start year, then you should specify the following options:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-| numPersons |        | The number of persons to generate |
-| numYears  |      |  The amount of years of activity |
-| startYear  |    | The start year of simulation. |
+| ldbc.snb.datagen.numPersons |        | The number of persons to generate |
+| ldbc.snb.datagen.numYears  |      |  The amount of years of activity |
+| ldbc.snb.datagen.startYear  |    | The start year of simulation. |
 
 Two examples of configuration files:
 
 ### by Scale Factor
 
 ```
-scaleFactor:30
-serializer:ttl
-compressed:true
-updateStreams:false
-outputDir:/home/user/output
-numThreads:4
+ldbc.snb.datagen.scaleFactor:1
+ldbc.snb.datagen.serializer.compressed:false
+ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
+ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
+ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
+ldbc.snb.datagen.numThreads:1
+
 ```
 
 ### by Number of persons, start year and number of years.
 
 ```
-numPersons:100000
-numYears:3
-startYear:2010
-serializer:csv_merge_foreign
-compressed:false
-updateStreams:true
-outputDir:/home/user/output
-numThreads:4
+ldbc.snb.datagen.numPersons:100000
+ldbc.snb.datagen.numYears:3
+ldbc.snb.datagen.startYear:2010
+ldbc.snb.datagen.serializer.compressed:false
+ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
+ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
+ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
+ldbc.snb.datagen.numThreads:1
 ```
 
 If both the scale factor and the number of persons, start year and number of years are set, numPersons, startYear and numYears have a higher priority.
