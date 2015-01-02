@@ -24,35 +24,35 @@ IMPORTANT: If you want to generate a network with a specific number of persons, 
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-| ldbc.snb.datagen.numPersons |        | The number of persons to generate |
-| ldbc.snb.datagen.numYears  |      |  The amount of years of activity |
-| ldbc.snb.datagen.startYear  |    | The start year of simulation. |
+| ldbc.snb.datagen.generator.numPersons |        | The number of persons to generate |
+| ldbc.snb.datagen.generator.numYears  |      |  The amount of years of activity |
+| ldbc.snb.datagen.generator.startYear  |    | The start year of simulation. |
 
 Two examples of configuration files:
 
 ### by Scale Factor
 
 ```
-ldbc.snb.datagen.scaleFactor:1
+ldbc.snb.datagen.generator.scaleFactor:1
 ldbc.snb.datagen.serializer.compressed:false
 ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
 ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
 ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
-ldbc.snb.datagen.numThreads:1
+ldbc.snb.datagen.generator.numThreads:1
 
 ```
 
 ### by Number of persons, start year and number of years.
 
 ```
-ldbc.snb.datagen.numPersons:100000
-ldbc.snb.datagen.numYears:3
-ldbc.snb.datagen.startYear:2010
+ldbc.snb.datagen.generator.numPersons:100000
+ldbc.snb.datagen.generator.numYears:3
+ldbc.snb.datagen.generator.startYear:2010
 ldbc.snb.datagen.serializer.compressed:false
 ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
 ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
 ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
-ldbc.snb.datagen.numThreads:1
+ldbc.snb.datagen.generator.numThreads:1
 ```
 
 If both the scale factor and the number of persons, start year and number of years are set, numPersons, startYear and numYears have a higher priority.
