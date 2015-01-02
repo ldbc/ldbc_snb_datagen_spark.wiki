@@ -11,14 +11,14 @@ The LDBC data generator is configured by means of the params.ini file, which is 
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|  ldbc.snb.datagen.scaleFactor | 1       | The scale factor of the data to generate. Possible values are: 1, 3, 10, 30, 100, 300 and 1000|
+|  ldbc.snb.datagen.generator.scaleFactor | 1       | The scale factor of the data to generate. Possible values are: 1, 3, 10, 30, 100, 300 and 1000|
 |  ldbc.snb.datagen.serializer.personSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer | The class to serialize the persons and knows relationships of the network|
 |  ldbc.snb.datagen.serializer.invariantSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer | The class to serialize the persons and knows relationships of the network|
 |  ldbc.snb.datagen.serializer.personActivitySerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer | The class to serialize the persons and knows relationships of the network|
 |  ldbc.snb.datagen.serializer.compressed  | false   | Specifies to compress the output data in gzip. |
 |  ldbc.snb.datagen.serializer.outputDir   | ./      | Specifies the folder to output the data.|
 | ldbc.snb.datagen.serializer.updateStreams | false  | Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static |
-| ldbc.snb.datagen.numThreads  | 1 | Sets the number of threads to use. Only works for pseudo-distributed mode |
+| ldbc.snb.datagen.generator.numThreads  | 1 | Sets the number of threads to use. Only works for pseudo-distributed mode |
    
 IMPORTANT: If you want to generate a network with a specific number of persons, years and start year, then you should specify the following options:
 
