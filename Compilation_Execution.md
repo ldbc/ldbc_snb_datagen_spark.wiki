@@ -64,25 +64,3 @@ To execute the LDBC data generator just type:
 $ sh run.sh
 ```
 You can find instructions on how to setup the run.sh script in the [Configuration](https://github.com/ldbc/ldbc_socialnet_bm/wiki/Configuration) section.
-
-### Pseudo-Distributed mode
-
-If you are running the LDBC data generator in Pseudo-Distributed mode, you will have to format and execute Hadoop services first. To format the Hadoop file system, go to your Hadoop installation folder and execute the following commands:
-
-```
-$ cd bin
-$ ./hadoop namenode -format
-```
-To start the Hadoop services, go to your Hadoop installation folder and type:
-
-```
-$ cd bin
-$ sh start-all.sh
-```
-
-Now, you can run the run.sh script. Finally, to stop Hadoop, type:
-
-```
-$ sh stop-all.sh
-```
-For more information, please visit this **[page](http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html)**
