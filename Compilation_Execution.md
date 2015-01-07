@@ -63,4 +63,4 @@ To execute the LDBC data generator just type:
 ```
 $ sh run.sh
 ```
-You can find instructions on how to setup the run.sh script in the [Configuration](https://github.com/ldbc/ldbc_socialnet_bm/wiki/Configuration) section.
+You can find instructions on how to setup the run.sh script in the [Configuration](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/wiki/Configuration) section.
