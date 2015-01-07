@@ -6,3 +6,5 @@ this [page](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/wiki/Compilation_Ex
    * [PersonSerializer](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/blob/master/src/main/java/ldbc/snb/datagen/serializer/PersonSerializer.java): This class serializes the Persons, Knows, studyAt and workAt relationships.
    * [InvariantSerializer] (https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/blob/master/src/main/java/ldbc/snb/datagen/serializer/InvariantSerializer.java): This class serializes all the entities that are independent of the dataset sizes, that is, tags, tagclasses, organizations and places.
    * [PersonActivitySerializer] (https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/blob/master/src/main/java/ldbc/snb/datagen/serializer/PersonActivitySerializer.java): This class serializes all the entities related to person activity generation, that is, forums, posts, comments and likes.
+
+Currently, by default we provide the CSVPersonSerializer, CSVInvariantSerializer and CSVPersonActivitySerializer classes, which are documented in the LDBC SNB benchmark [specification document](https://github.com/ldbc/ldbc_snb_docs).
