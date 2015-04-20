@@ -11,7 +11,9 @@ The LDBC data generator is configured by means of the params.ini file, which is 
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|  ldbc.snb.datagen.generator.scaleFactor | 1       | The scale factor of the data to generate. Possible values are: 1, 3, 10, 30, 100, 300 and 1000|
+| ldbc.snb.datagen.generator.numPersons |  10000      | The number of persons to generate |
+| ldbc.snb.datagen.generator.numYears  |   3   |  The amount of years of activity |
+| ldbc.snb.datagen.generator.startYear  |  2010  | The start year of simulation. |
 |  ldbc.snb.datagen.serializer.personSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer | The class to serialize the persons and knows relationships of the network|
 |  ldbc.snb.datagen.serializer.invariantSerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer | The class to serialize the persons and knows relationships of the network|
 |  ldbc.snb.datagen.serializer.personActivitySerializer  | ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer | The class to serialize the persons and knows relationships of the network|
@@ -19,28 +21,24 @@ The LDBC data generator is configured by means of the params.ini file, which is 
 |  ldbc.snb.datagen.serializer.outputDir   | ./      | Specifies the folder to output the data.|
 | ldbc.snb.datagen.serializer.updateStreams | false  | Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static |
 | ldbc.snb.datagen.generator.numThreads  | 1 | Sets the number of threads to use. Only works for pseudo-distributed mode |
-   
-IMPORTANT: If you want to generate a network with a specific number of persons, years and start year, then you should specify the following options:
 
-| Option      | Default | Description |
-| ----------- |:-------:| :---------- |
-| ldbc.snb.datagen.generator.numPersons |        | The number of persons to generate |
-| ldbc.snb.datagen.generator.numYears  |      |  The amount of years of activity |
-| ldbc.snb.datagen.generator.startYear  |    | The start year of simulation. |
+Besides these parameters, Datagen supporst predefined configurations (numPersons, startYear, numYears, degreeDistribution, etc...), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
-Two examples of configuration files:
+*   snb.interactive.1
+*   snb.interactive.3
+*   snb.interactive.10
+*   snb.interactive.30
+*   snb.interactive.100
+*   snb.interactive.300
+*   snb.interactive.1000
+*   graphalytics.10
+*   graphalytics.30
+*   graphalytics.100
+*   graphalytics.300
 
-### by Scale Factor
+These scale factors are set by means of option "ldbc.snb.datagen.generator.scaleFactor". Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, these later will have a higher priority.
 
-```
-ldbc.snb.datagen.generator.scaleFactor:1
-ldbc.snb.datagen.serializer.compressed:false
-ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
-ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
-ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
-ldbc.snb.datagen.generator.numThreads:1
-
-```
+An example of a configuration file:
 
 ### by Number of persons, start year and number of years.
 
@@ -55,7 +53,7 @@ ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer
 ldbc.snb.datagen.generator.numThreads:1
 ```
 
-If both the scale factor and the number of persons, start year and number of years are set, numPersons, startYear and numYears have a higher priority.
+
 
 ##Execution
 
