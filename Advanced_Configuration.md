@@ -31,3 +31,11 @@ The Altmann Distribution accepts the following parameters
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha | 0.4577 | The value of the parameter alpha of the Altmann Distribution|
 |ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta | 0.0162 | The value of the parameter beta of the Altmann Distribution |
+
+### DiscreteWeibullDistribution
+| Option      | Default | Description |
+| ----------- |:-------:| :---------- |
+|| Option      | Default | Description |
+| ----------- |:-------:| :---------- |
+|ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
+|ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution | 
