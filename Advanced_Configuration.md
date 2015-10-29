@@ -34,6 +34,7 @@ The Altmann Distribution accepts the following parameters
 
 ### DiscreteWeibullDistribution
 The Discrete Weibull Distribution accepts the following parameters
+
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.alpha | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
@@ -41,18 +42,21 @@ The Discrete Weibull Distribution accepts the following parameters
 
 ### GeoDistribution
 The Geometric Distribution accepts the following parameters
+
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha | 0.12 | The value of the parameter alpha of the Geometric Distribution|
 
 ### ZipfDistribution
 The Zipf Distribution accepts the following parameters
+
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
 ### MOEZipfDistribution
 The MOEZipf Distribution accepts the following parameters
+
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the MOEZipf Distribution|
