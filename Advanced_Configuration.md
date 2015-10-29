@@ -1,0 +1,27 @@
+# Advanced Configuration
+
+Datagen supports configuring some parts of the data generation process. This allows the user to change the way the degree distribution of the Person friendship subgraph is generated, the way the edges between the Persons are created and how data is serialized.
+
+## Degree Distribution
+
+Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: ldbc.snb.datagen.generator.distribution.DegreeDistribution
+
+This interface defines three methods: 
+* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the person generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
+* reset( long seed ): This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the nextDegree() method after a call to reset with an identical seed, will procude the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
+* nextDegree(): This method is called each time we want to get a new degree for a Person.
+
+In order to tell Datagen to use a particular DegreeDistribution implementation, add the following line in you params.ini file:
+```
+ldbc.snb.datagen.generator.distribution.degreeDistribution:<full java classpath of the implementation>
+```
+Datagen already includes several different degree distributions:
+```
+ldbc.snb.datagen.generator.distribution.AltmannDistribution
+ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution
+ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
+ldbc.snb.datagen.generator.distribution.GeoDistribution
+ldbc.snb.datagen.generator.distribution.ZipfDistribution
+ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
+```
+
