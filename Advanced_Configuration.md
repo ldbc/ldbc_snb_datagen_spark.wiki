@@ -24,4 +24,9 @@ ldbc.snb.datagen.generator.distribution.GeoDistribution
 ldbc.snb.datagen.generator.distribution.ZipfDistribution
 ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
 ```
-
+### AltmannDistribution
+The Altmann Distribution accepts the following parameters
+| Option      | Default | Description |
+| ----------- |:-------:| :---------- |
+|ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha | 0.4577 | The value of the parameter alpha of the Altmann Distribution|
+|ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta | 0.0162 | The value of the parameter beta of the Altmann Distribution |
