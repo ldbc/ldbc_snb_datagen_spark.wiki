@@ -26,9 +26,11 @@ ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
 ```
 
 The default distribution generator is ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
+### FacebookDegreeDistribution
+This implmenents a degree distribution that tries to model that observed in Facebook.
 
 ### AltmannDistribution
-The Altmann Distribution accepts the following parameters
+This implmenents the Altmann Distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
@@ -36,7 +38,7 @@ The Altmann Distribution accepts the following parameters
 |ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta | 0.0162 | The value of the parameter beta of the Altmann Distribution |
 
 ### DiscreteWeibullDistribution
-The Discrete Weibull Distribution accepts the following parameters
+This implements the Discrete Weibull distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
@@ -44,21 +46,21 @@ The Discrete Weibull Distribution accepts the following parameters
 |ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution | 
 
 ### GeoDistribution
-The Geometric Distribution accepts the following parameters
+This implements the Geometric distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha | 0.12 | The value of the parameter alpha of the Geometric Distribution|
 
 ### ZipfDistribution
-The Zipf Distribution accepts the following parameters
+This implements the Zipf distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
 ### MOEZipfDistribution
-The MOEZipf Distribution accepts the following parameters
+This implements the MOEZipf distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
@@ -85,3 +87,17 @@ ldbc.snb.datagen.generator.ClusteringKnowsGenerator
 ```
 
 The default generator is ldbc.snb.datagen.generator.DistanceKnowsGenerator
+
+### RandomKnowsGenerator
+This generator creates edges between the Persons in the block totally randomly, trying to respect their set degrees, using the configuration model graph generator.
+
+### DistanceKnowsGenerator
+This is the original LDBC datagen edge generator process. This creates edges between persons in the block, with a probability based on their distance in the block
+
+### ClusteringKnowsGenerator
+This creates edges with the goal of obtaining a target clustering coefficient, based on having a community structure. This generator accepts the following parameter
+
+| Option      | Default | Description |
+| ----------- |:-------:| :---------- |
+|ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient | 0.1 | The value of desired clustering coefficient|
+
