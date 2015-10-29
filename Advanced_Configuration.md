@@ -2,7 +2,7 @@
 
 Datagen supports configuring some parts of the data generation process. This allows the user to change the way the degree distribution of the Person friendship subgraph is generated, the way the edges between the Persons are created and how data is serialized.
 
-## Degree Distribution
+## Knows Degree Distribution
 
 Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: ldbc.snb.datagen.generator.distribution.DegreeDistribution
 
@@ -24,6 +24,9 @@ ldbc.snb.datagen.generator.distribution.GeoDistribution
 ldbc.snb.datagen.generator.distribution.ZipfDistribution
 ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
 ```
+
+The default distribution generator is ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
+
 ### AltmannDistribution
 The Altmann Distribution accepts the following parameters
 
@@ -62,3 +65,23 @@ The MOEZipf Distribution accepts the following parameters
 |ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the MOEZipf Distribution|
 |ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.delta | 1.5 | The value of the parameter delta of the MOEZipf Distribution|
 
+## Edge Generation
+
+Similar to friendship degree distribution, Datagen defines an interface that can be implemented to change the way the knows edges are connected: ldbc.snb.datagen.generator.KnowsGenerator
+
+This interface defines three methods
+* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
+* generateKnows( ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index ): This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave indentically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of they maximum number of desired edges. Finally, step is used to know at which edge generation step we are, and to index the percentages array.
+
+In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you params.ini file:
+```
+ldbc.snb.datagen.generator.knowsGenerator:<full java classpath of the implementation>
+```
+Available knows generator implementations are:
+```
+ldbc.snb.datagen.generator.RandomKnowsGenerator
+ldbc.snb.datagen.generator.DistanceKnowsGenerator
+ldbc.snb.datagen.generator.ClusteringKnowsGenerator
+```
+
+The default generator is ldbc.snb.datagen.generator.DistanceKnowsGenerator
