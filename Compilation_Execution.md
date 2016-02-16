@@ -63,6 +63,6 @@ To execute the LDBC data generator just type:
 ```
 $ sh run.sh
 ```
-**IMPORATANT: For the script to work properly and genrate the parameter bindings for the queries, you'll need python2.7.**
+**IMPORTANT: For the script to work properly and generate the parameter bindings for the queries, you'll need python2.7.**
 
 You can find instructions on how to setup the run.sh script in the [Configuration](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/wiki/Configuration) section.
