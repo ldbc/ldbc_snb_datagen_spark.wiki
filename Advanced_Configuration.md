@@ -112,3 +112,11 @@ We provide two default formatters: ldbc.snb.datagen.serializer.formatter.LongDat
 ```
 ldbc.snb.datagen.serializer.formatter.StringDateFormatter.dateTimeFormat:"yyyy-MM-dd HH:mm:ss.SSS"
 ```
+
+## Custom weight computation
+The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the Person.PersonSimilarity interface (https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/objects/Person.java#L16). You can specify your actual implementation in your params.ini file, like in the following example:
+
+```
+ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.objects.similarity.GeoDistanceSimilarity
+```
+Currently provided plugins are: GeoDistanceSimilarity, which computes the weight based on how close are persons geographically, and InterestsSimilarity, where the weight is based on the common interests of both persons
