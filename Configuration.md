@@ -15,7 +15,6 @@ This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop ca
 We provide a `run.sh` script to ease the execution of Hadoop. This script looks like this:
 
 ```
- #!/bin/bash
 #!/bin/bash
 DEFAULT_HADOOP_HOME=/home/user/hadoop-2.6.0 #change to your Hadoop folder
 DEFAULT_LDBC_SNB_DATAGEN_HOME=/home/user/ldbc_snb_datagen #change to your ldbc_snb_datagen folder
