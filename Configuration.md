@@ -10,7 +10,7 @@ $ tar xvfz hadoop-2.6.0.tar.gz
 ```
 This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up Hadoop in Pseudo-Distributed and Distributed modes, please visit this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html)  and this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) respectively.
 
-## Configuring the run.sh script ##
+##Configuring the `run.sh` script
 
 We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script to ease the execution of Hadoop. The following variables are used to configure the script:
 * **HADOOP_HOME**: points to where Hadoop was installed. Following our example, this folder is `/home/user/hadoop-2.6.0`.
