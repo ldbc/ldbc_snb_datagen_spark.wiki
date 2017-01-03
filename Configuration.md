@@ -8,17 +8,17 @@ To install Hadoop, untar the hadoop-2.6.0.tar.gz to your /home/user folder (we w
 cd /home/user
 $ tar xvfz hadoop-2.6.0.tar.gz
 ```
-This will create a directory named hadoop-2.6.0 in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up hadoop in Pseudo-Distributed and Distributed modes, please visit this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html)  and this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) respectively.
+This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up hadoop in Pseudo-Distributed and Distributed modes, please visit this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html)  and this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) respectively.
 
 ## Configuring the run.sh script ##
 
-We provide a run.sh script to ease the execution of hadoop. This script looks like this:
+We provide a `run.sh` script to ease the execution of Hadoop. This script looks like this:
 
 ```
  #!/bin/bash
 #!/bin/bash
 DEFAULT_HADOOP_HOME=/home/user/hadoop-2.6.0 #change to your hadoop folder
-DEFAULT_LDBC_SNB_DATAGEN_HOME=/home/user/ldbc_snb_datagen #change to your ldbc_socialnet_dbgen folder
+DEFAULT_LDBC_SNB_DATAGEN_HOME=/home/user/ldbc_snb_datagen #change to your ldbc_snb_datagen folder
 PARAM_GENERATION=1 #param generation
 
 # allow overriding configuration from outside via environment variables
@@ -53,4 +53,4 @@ The following variables are used to configure the script:
 * **LDBC_SNB_DATAGEN_HOME**: points to the LDBC data generator folder.
 * **PARAM_GENERATION**: indicates whether the parameters for SNB queries are generated. You should only use it with standard scaleFactor (e.g., SF 1). Always disable PARAMETER_GENERATION when using the data generator for non-standard input parameters (e.g., when you set numYears instead of using scaleFactor).
 
-Finally, open /home/user/hadoop-2.6.0/etc/hadoop/hadoop-env.sh and set JAVA_HOME to point to your jdk folder.
+Finally, open `/home/user/hadoop-2.6.0/etc/hadoop/hadoop-env.sh` and set `JAVA_HOME` to point to your JDK folder.
