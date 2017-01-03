@@ -12,42 +12,7 @@ This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop ca
 
 ## Configuring the run.sh script ##
 
-We provide a `run.sh` script to ease the execution of Hadoop. This script looks like this:
-
-```
-#!/bin/bash
-DEFAULT_HADOOP_HOME=/home/user/hadoop-2.6.0 #change to your Hadoop folder
-DEFAULT_LDBC_SNB_DATAGEN_HOME=/home/user/ldbc_snb_datagen #change to your ldbc_snb_datagen folder
-PARAM_GENERATION=1 #param generation
-
-# allow overriding configuration from outside via environment variables
-# i.e. you can do
-#     HADOOP_HOME=/foo/bar LDBC_SNB_DATAGEN_HOME=/baz/quux ./run.sh
-# instead of changing the contents of this file
-HADOOP_HOME=${HADOOP_HOME:-$DEFAULT_HADOOP_HOME}
-LDBC_SNB_DATAGEN_HOME=${LDBC_SNB_DATAGEN_HOME:-$DEFAULT_LDBC_SNB_DATAGEN_HOME}
-
-export HADOOP_HOME
-export LDBC_SNB_DATAGEN_HOME
-
-mvn clean
-mvn assembly:assembly
-
-cp $LDBC_SNB_DATAGEN_HOME/target/ldbc_snb_datagen.jar $LDBC_SNB_DATAGEN_HOME/
-rm $LDBC_SNB_DATAGEN_HOME/target/ldbc_snb_datagen.jar
-
-$HADOOP_HOME/bin/hadoop jar $LDBC_SNB_DATAGEN_HOME/ldbc_snb_datagen.jar $LDBC_SNB_DATAGEN_HOME/params.ini
-
-
-if [ $PARAM_GENERATION -eq 1 ]
-then
-	mkdir -p substitution_parameters
-	python paramgenerator/generateparams.py $LDBC_SNB_DATAGEN_HOME substitution_parameters/
-  	rm -f m0factors.txt
-	rm -f m0friendList*
-fi
-```
-The following variables are used to configure the script:
+We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script to ease the execution of Hadoop. The following variables are used to configure the script:
 * **HADOOP_HOME**: points to where Hadoop was installed. Following our example, this folder is `/home/user/hadoop-2.6.0`.
 * **LDBC_SNB_DATAGEN_HOME**: points to the LDBC data generator folder.
 * **PARAM_GENERATION**: indicates whether the parameters for SNB queries are generated. You should only use it with standard scaleFactor (e.g., SF 1). Always disable **PARAM_GENERATION** when using the data generator for non-standard input parameters (e.g., when you set numYears instead of using scaleFactor).
