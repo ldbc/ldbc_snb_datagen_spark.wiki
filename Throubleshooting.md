@@ -12,8 +12,7 @@ This error arises specially when generating large datasets. Hadoop internally cr
 
 **java.lang.OutOfMemoryError**
 
-This error can be cause for both the reasons explained for the error above, but also for not setting the java options correclty. To increase the amount of memory java can allocate for each children, go to the 
-mapred-site.xml file, which can be found into the conf folder of Hadoop, and set the following option to a larger value:
+This error can be cause for both the reasons explained for the error above, but also for not setting the java options correclty. To increase the amount of memory java can allocate for each children, go to the `mapred-site.xml` file, which can be found into the `conf` folder of Hadoop, and set the following option to a larger value:
 
 ```
  <property>
@@ -24,7 +23,7 @@ mapred-site.xml file, which can be found into the conf folder of Hadoop, and set
 
 **java.io.IOException: No space left on device**
 
-Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place hadoop uses to store these files has enough space available. To specify such place, add the following property into core-site.xml file:
+Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place hadoop uses to store these files has enough space available. To specify such place, add the following property into `core-site.xml` file:
 
 ```
   <property>
