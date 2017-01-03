@@ -48,7 +48,7 @@ then
 fi
 ```
 The following variables are used to configure the script:
-* **HADOOP_HOME**: points to where Hadoop was installed. Following our example, this folder is home/user/hadoop-2.6.0.
+* **HADOOP_HOME**: points to where Hadoop was installed. Following our example, this folder is `/home/user/hadoop-2.6.0`.
 * **LDBC_SNB_DATAGEN_HOME**: points to the LDBC data generator folder.
 * **PARAM_GENERATION**: indicates whether the parameters for SNB queries are generated. You should only use it with standard scaleFactor (e.g., SF 1). Always disable PARAMETER_GENERATION when using the data generator for non-standard input parameters (e.g., when you set numYears instead of using scaleFactor).
 
