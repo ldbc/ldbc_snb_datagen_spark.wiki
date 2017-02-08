@@ -13,7 +13,7 @@ This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop ca
 ##Configuring the `run.sh` script
 
 The main configuration is through the file `params.ini` in the `ldbc_snb_datagen`  directory.
-You an set multiple options as listed in [Advanced Configuration](https://github.com/ldbc/ldbc_snb_datagen/wiki/Advanced_Configuration).
+You can set multiple options as listed in [Advanced Configuration](https://github.com/ldbc/ldbc_snb_datagen/wiki/Advanced_Configuration).
 
 We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script to ease the execution of Hadoop. The following variables are used to configure the script:
 * **HADOOP_HOME**: points to where Hadoop was installed. Following our example, this folder is `/home/user/hadoop-2.6.0`.
