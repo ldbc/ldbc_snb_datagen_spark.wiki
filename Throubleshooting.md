@@ -1,6 +1,4 @@
-#Throubleshooting
-
-The goal of this page is to frequent issues when executing the generator, and their workarounds.
+The goal of this page is to present frequent issues when executing the generator and their workarounds.
 
 **java.lang.throwable child error**
 
