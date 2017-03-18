@@ -1,10 +1,8 @@
-#Compilation and Execution
-
-##Compilation
+## Compilation
 
 The compilation uses [Apache Maven 3](http://maven.apache.org) to automatically detect and download the necessary dependencies. We provide a run.sh script that both automatically compiles and executes the generator.
 
-##Generator parameters
+## Generator parameters
 
 The LDBC data generator is configured by means of the params.ini file, which is found at the LDBC data generator root folder. Set the parameters properly to meet your needs. There are two ways to configure the size of the desired data output: by setting the scale factor or by setting the number of persons, starting year and the number of years the data generated span. The params.ini file should look like the following:
 
@@ -42,7 +40,7 @@ These scale factors are set by means of option "ldbc.snb.datagen.generator.scale
 
 An example of a configuration file:
 
-### by Number of persons, start year and number of years.
+### By Number of persons, start year and number of years.
 
 ```
 ldbc.snb.datagen.generator.numPersons:100000
@@ -57,7 +55,7 @@ ldbc.snb.datagen.generator.numThreads:1
 
 
 
-##Execution
+## Execution
 
 To execute the LDBC data generator just type: 
 ```
