@@ -1,5 +1,3 @@
-#Output
-
 DATAGEN provides a mechanism to implement the serialization of the datasets. It allows the user to define their own formats or to ingest the data directly to a data store. This mechanism is based on three abstract classes, that have to be extended and specified in the configuration file as explained in 
 this [page](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/wiki/Compilation_Execution). The abstract classes are the following, and only the initialize, close and the different versions (one for each entity) of the serialize method have to be implemented:
 
