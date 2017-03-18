@@ -1,6 +1,6 @@
 ## Compilation
 
-The compilation uses [Apache Maven 3](http://maven.apache.org) to automatically detect and download the necessary dependencies. We provide a run.sh script that both automatically compiles and executes the generator.
+The compilation uses [Apache Maven 3](http://maven.apache.org) to automatically detect and download the necessary dependencies. We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script that both automatically compiles and executes the generator.
 
 ## Generator parameters
 
