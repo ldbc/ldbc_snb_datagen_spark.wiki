@@ -1,12 +1,12 @@
 The SNDG is based on the [S3G2 data generator](http://link.springer.com/chapter/10.1007%2F978-3-642-36727-4_11#page-1). The S3G2 (Scalable Structure-correlated Social Graph Generator) targets at modeling huge correlated directed labeled graphs. S3G2 and hence SNDG, use a graph model that is essentially a correlated property graph. The building blocks of the data generator are the use of property dictionaries, a simple subgraph generation process, and edge generation along correlation dimensions.
 
-##Property Dictionaries
+## Property Dictionaries
 
 Values for each literal property are generated following a property dictionary model that is defined by i) a dictionary D, a ranking function R and a probability density function F.
 Dictionary D is a fixed set of values (e.g., terms from DBPedia3 , GeoNames4 ). The ranking function R is
 a bijection that assigns to each value in a dictionary a unique rank between 1 and |D|. The probability density function specifies how the data generator chooses values from dictionary D using the rank for each term in the dictionary. The idea to have a separate ranking and probability function is motivated by the need of generating correlated values: in particular, the ranking function is typically parameterized by some parameters: different parameter values result in different rankings. For example, in the case of a dictionary of property _firstName_, the popularity of first names, might depend on the _gender_, _country_ and _birthDate_ properties. Thus, the fact that the popularity of first names in different countries and times is different, is reflected by the different ranks produced by function R() over the full dictionary of names. The SNDG contains a dictionary for each literal property, as well as ranking functions for all literal properties. The list and description of the dictionaries used can be found [here](https://github.com/ldbc/ldbc_socialnet_bm/wiki/Dictionaries).
 
-##Graph Generation
+## Graph Generation
 
 The figure below conceptually depicts the full data generation process.
 The SNDG generates correlated and highly connected graph data by first creating the nodes of the graph and then creating the edges between the nodes. A degree distribution function is used to guide the edge generation process by determining the number of descendants that a node will have. It has been observed that in a number of real social networks, the amount of edges that start from a node, follows a power law distribution. Furthermore, the in real social networks, similar entities (people with similar interests or that studied at the same place) tend to be connected. Finally, people with a larger number of friends have a higher activity, and hence post more photos and comment to a larger number of posts. Hence, the SNDG generation process is designed to capture all these characteristics. 
@@ -103,7 +103,7 @@ from the tags, and the last 10% will be random. We have to note here that this i
 important relationships in a social network.   
 * Follows: this feature is not yet implemented.   
 
-###Forum
+### Forum
 Recall that each forum corresponds a user’s (i.e., person’s) wall.   
 * Internally, the generator considers three types of forums: wall, photo album, and group. For each
 person:   
@@ -127,7 +127,7 @@ knows.hasInterest).
 * A forum is connected to a randomly generated number of posts through attribute containerOf. The
 number of posts connected to a forum is a random number between 1 and 20.   
 
-###Post
+### Post
 * A post’s identifier (id) is an integer, assigned in a sequential manner to a post.   
 * For each user and for each month a certain amount of posts are generated as defined in the private
 parameter file. The user and the generated posts are connected using the hasCreator attribute.   
@@ -147,7 +147,7 @@ a text with pattern “photo[number].jpg”.
 Each tag has a 1/5 chance of being selected except one selected to force a non empty set. The number
 of tags for a post is in the range [1, |T|] where T is the number of user’s tags.   
 
-###Comment
+### Comment
 
 * A comment’s identifier id is an integer, assigned in a sequential manner to a comment.   
 * A random friend or member of the forum is selected as the creator of the comment (attribute hasCre-
@@ -165,23 +165,23 @@ dictionary tagText.
 original post (attribute replyOf to a post).    
 * In a similar manner, there is a probability of 1 / (|N | + 1) where N is the number of of created comments, to be replies of the original comment (attribute replyOf to a comment).    
 
-###Organization
+### Organization
 * An organization’s identifier id is an integer, assigned in a sequential manner to the organization.   
 * The type of an organization (attribute type) can be either a university or company. Organizations
 (universities and companies) are generated according to the generation of persons. Specifically, to allow correlations: Person-isLocatedIn-City, Person-studyAt-University-City, Person-workAt-Company-Country.   
 * The names for universities and companies are obtained from the dictionaries institutesCityByCountry and CompaniesByCountry.   
 
-###Tag
+### Tag
 * A tag’s identifier id is an integer, assigned in a sequential manner to a tag.   
 * Tag names are obtained from the dicTag dictionary.   
 * Tags are associated to tag classes (attribute hasType) through the dicTag.txt dictionary.   
 
-###TagClass
+### TagClass
 * A tag-class has an integer identifier id, assigned to it in a sequential manner.   
 * Tag-class names are obtained from the tagClasses dictionary.   
 * The taxonomies of tag-classes are obtained from the tagHierarchy and are captured in the isSubClassOf attribute.   
 
-###Place
+### Place
 
 * A place has an identifier id that is an integer, assigned in a sequential manner to it.   
 * There are three types of places: city, country and continent. The countries, continents and its hierarchy
@@ -196,7 +196,7 @@ ByCountry dictionaries. It defines a hierarchy of places (i.e, London is part of
 Europe) and is obtained by DBPedia.   
 
 
-#Implementation
+# Implementation
 
 The SNDG is implemented using the MapReduce parallel paradigm. In MapReduce, a Map function runs on different parts of the input data, in parallel and on many node clusters. This function processes the input data and produces for each result a key. Reduce functions then obtain this data and Reducers run in parallel on many cluster nodes. The produced key simply determines the Reducer to which the results are sent. The use of the MapReduce paradigm allows the generator to scale considerably, allowing the generation of huge datasets by using clusters of machines.
 
@@ -204,6 +204,3 @@ In the case of SNDG, the overall process is divided into three MapReduce jobs. I
 In a second MapReduce job, the mappers read the persons generated in the first step and generate new key-values using a new similarity function. In this case, the similarity function is a concatenation of the university and the year where the person studied. The reducer receives the key-value pairs and generate the corresponding edges following this correlation dimension. 
 Finally, a third MapReduce job is spawned, where a the key of the key-value pairs is generated randomly. Hence, the reducer generates the random edges as described in the previous section. 
 This process can be successively repeated for additional correlation dimension. Finally, the last reducer generates the remaining information such as forums, posts and comments.
-
-
-
