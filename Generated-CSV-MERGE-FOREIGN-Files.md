@@ -94,7 +94,7 @@ Contains the hasInterest relationships, between persons and tags.
 
 Contains the knows relationships, between persons and persons.
 
-    Person.id(Long) | Person.id(Long)  | creationDate(DateTime)
+    Person.id(Long) | Person.id(Long) | creationDate(DateTime)
 
 **person_likes_comment.csv**
 
