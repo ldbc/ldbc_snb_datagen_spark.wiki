@@ -4,7 +4,7 @@ Datagen supports configuring some parts of the data generation process. This all
 
 Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: ldbc.snb.datagen.generator.distribution.DegreeDistribution
 
-This interface defines three methods: 
+This interface defines three methods:
 * initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the person generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
 * reset( long seed ): This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the nextDegree() method after a call to reset with an identical seed, will procude the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
 * nextDegree(): This method is called each time we want to get a new degree for a Person.
@@ -41,7 +41,7 @@ This implements the Discrete Weibull distribution, which accepts the following p
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.alpha | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
-|ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution | 
+|ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution |
 
 ### GeoDistribution
 This implements the Geometric distribution, which accepts the following parameters

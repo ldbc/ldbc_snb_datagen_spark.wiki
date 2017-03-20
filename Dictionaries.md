@@ -117,7 +117,7 @@ Abkhazia  Diana            0  1  1
 
 Contains the country name, the university name and the city of that university.
 Used to create the country->city hierarchy and to assign to the user a university from the same country.
-Used by OrganizationsDictionary,java (all data) and LocationDictionary.java (the country->city data) 
+Used by OrganizationsDictionary,java (all data) and LocationDictionary.java (the country->city data)
 
 Sample:
 
@@ -229,7 +229,7 @@ Sample:
 1  Jalāl ad-Dīn Muḥammad Balkhī, also known as Jalāl ad-Dīn Muḥammad Rūmī and …    
 2  Mahmud of Ghazni, actually Yamīn ad-Dawlah Abdul-Qāṣim …    
 ```
-    
+
 
 
 ## topicMatrixId.txt

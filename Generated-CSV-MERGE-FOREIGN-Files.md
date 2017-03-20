@@ -5,7 +5,7 @@ The following files contain information about the different nodes of the graph.
 
 **comment.csv**
 
-Contains information about the comments, such as the date of creation, the IP from which it was created, 
+Contains information about the comments, such as the date of creation, the IP from which it was created,
 the browser used and the content.
 
     id(Long) | creationDate(DateTime) | locationIP(String) | browserUsed(String) | content(String) | length(Integer) | creator(Long) | place(Integer) | replyOfPost(Long) | replyOfComment(Long)

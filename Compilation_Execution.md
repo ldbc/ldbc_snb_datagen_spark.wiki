@@ -8,13 +8,13 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
 
 * `ldbc.snb.datagen.generator.numPersons`
   * default: `10000`
-  * description: The number of persons to generate 
+  * description: The number of persons to generate
 * `ldbc.snb.datagen.generator.numYears`
   * default: `3`
-  * description: The amount of years of activity 
+  * description: The amount of years of activity
 * `ldbc.snb.datagen.generator.startYear`
   * default: `2010`
-  * description: The start year of simulation. 
+  * description: The start year of simulation.
 * `ldbc.snb.datagen.serializer.personSerializer`
   * description: The class to serialize the persons and knows relationships of the network
   * other options:
@@ -35,16 +35,16 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
     * [`ldbc.snb.datagen.serializer.snb.interactive.TurtlePersonActivitySerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/TurtlePersonActivitySerializer.java)
 * `ldbc.snb.datagen.serializer.compressed`
   * default: `false`
-  * description: Specifies to compress the output data in gzip. 
+  * description: Specifies to compress the output data in gzip.
 * `ldbc.snb.datagen.serializer.outputDir`
   * default: `./`
   * description: Specifies the folder to output the data.
 * `ldbc.snb.datagen.serializer.updateStreams`
   * default: `false`
-  * description: Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static 
+  * description: Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static
 * `ldbc.snb.datagen.generator.numThreads`
   * default: `1`
-  * description: Sets the number of threads to use. Only works for pseudo-distributed mode 
+  * description: Sets the number of threads to use. Only works for pseudo-distributed mode
 
 Besides these parameters, Datagen supporst predefined configurations (numPersons, startYear, numYears, degreeDistribution, etc...), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
@@ -79,7 +79,7 @@ ldbc.snb.datagen.generator.numThreads:1
 
 ## Execution
 
-To execute the LDBC data generator just type: 
+To execute the LDBC data generator just type:
 
 ```bash
 $ sh run.sh
