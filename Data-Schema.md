@@ -1,1 +1,1 @@
-A detailed description of the schema produced by datagen, can be found in the latest version of official LDBC SNB especification document, which can be found [here](https://github.com/ldbc/ldbc_snb_docs).
+A detailed description of the schema produced by datagen, can be found in the latest version of official LDBC SNB specification document, which can be found [here](https://github.com/ldbc/ldbc_snb_docs).
