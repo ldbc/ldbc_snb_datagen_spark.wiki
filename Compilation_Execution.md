@@ -39,19 +39,19 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
 
 Besides these parameters, Datagen supporst predefined configurations (numPersons, startYear, numYears, degreeDistribution, etc...), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
-*   snb.interactive.1
-*   snb.interactive.3
-*   snb.interactive.10
-*   snb.interactive.30
-*   snb.interactive.100
-*   snb.interactive.300
-*   snb.interactive.1000
-*   graphalytics.10
-*   graphalytics.30
-*   graphalytics.100
-*   graphalytics.300
-*   graphalytics.1000
-*   graphalytics.3000
+* snb.interactive.1
+* snb.interactive.3
+* snb.interactive.10
+* snb.interactive.30
+* snb.interactive.100
+* snb.interactive.300
+* snb.interactive.1000
+* graphalytics.10
+* graphalytics.30
+* graphalytics.100
+* graphalytics.300
+* graphalytics.1000
+* graphalytics.3000
 
 These scale factors are set by means of option `ldbc.snb.datagen.generator.scaleFactor`. Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, these later will have a higher priority.
 
@@ -71,9 +71,11 @@ ldbc.snb.datagen.generator.numThreads:1
 ## Execution
 
 To execute the LDBC data generator just type: 
-```
+
+```bash
 $ sh run.sh
 ```
+
 **IMPORTANT: For the script to work properly and generate the parameter bindings for the queries, you'll need Python 2.7.**
 
-You can find instructions on how to setup the run.sh script in the [Configuration](https://github.com/ldbc-dev/ldbc_snb_datagen_0.2/wiki/Configuration) section.
+You can find instructions on how to setup the run.sh script in the [[Configuration]] section.
