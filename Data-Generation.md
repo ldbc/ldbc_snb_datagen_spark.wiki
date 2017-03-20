@@ -3,7 +3,7 @@ The SNDG is based on the [S3G2 data generator](http://link.springer.com/chapter/
 ## Property Dictionaries
 
 Values for each literal property are generated following a property dictionary model that is defined by i) a dictionary D, a ranking function R and a probability density function F.
-Dictionary D is a fixed set of values (e.g., terms from DBPedia3 , GeoNames4 ). The ranking function R is
+Dictionary D is a fixed set of values (e.g., terms from DBPedia3 , GeoNames4). The ranking function R is
 a bijection that assigns to each value in a dictionary a unique rank between 1 and |D|. The probability density function specifies how the data generator chooses values from dictionary D using the rank for each term in the dictionary. The idea to have a separate ranking and probability function is motivated by the need of generating correlated values: in particular, the ranking function is typically parameterized by some parameters: different parameter values result in different rankings. For example, in the case of a dictionary of property _firstName_, the popularity of first names, might depend on the _gender_, _country_ and _birthDate_ properties. Thus, the fact that the popularity of first names in different countries and times is different, is reflected by the different ranks produced by function R() over the full dictionary of names. The SNDG contains a dictionary for each literal property, as well as ranking functions for all literal properties. The list and description of the dictionaries used can be found [here](https://github.com/ldbc/ldbc_socialnet_bm/wiki/Dictionaries).
 
 ## Graph Generation
