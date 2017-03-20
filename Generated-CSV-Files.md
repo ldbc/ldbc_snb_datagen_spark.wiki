@@ -194,7 +194,7 @@ Contains the isLocatedIn relationships, between posts and places.
 
 Contains the isSubclassOf relationships, between tagClasses.
 
-    TagClass.id|TagClass.id    
+    TagClass.id | TagClass.id    
 
 **tag_hasType_tagclass.csv**
 
