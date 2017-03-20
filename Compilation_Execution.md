@@ -16,13 +16,13 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
   * default: `2010`
   * description: The start year of simulation. 
 * `ldbc.snb.datagen.serializer.personSerializer`
-  * default: `ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer`
+  * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVPersonSerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
 * `ldbc.snb.datagen.serializer.invariantSerializer`
-  * default: `ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer`
+  * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVInvariantSerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
 * `ldbc.snb.datagen.serializer.personActivitySerializer`
-  * default: `ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer`
+  * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVPersonActivitySerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
 * `ldbc.snb.datagen.serializer.compressed`
   * default: `false`
