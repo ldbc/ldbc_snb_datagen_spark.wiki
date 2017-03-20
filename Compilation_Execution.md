@@ -18,12 +18,21 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
 * `ldbc.snb.datagen.serializer.personSerializer`
   * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVPersonSerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
+  * other options:
+    * [`ldbc.snb.datagen.serializer.snb.interactive.CSVMergeForeignPersonSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVMergeForeignPersonSerializer.java)
+    * [`ldbc.snb.datagen.serializer.snb.interactive.TurtlePersonSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/TurtlePersonSerializer.java)
 * `ldbc.snb.datagen.serializer.invariantSerializer`
   * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVInvariantSerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
+  * other options:
+    * [`ldbc.snb.datagen.serializer.snb.interactive.CSVMergeForeignInvariantSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVMergeForeignInvariantSerializer.java)
+    * [`ldbc.snb.datagen.serializer.snb.interactive.TurtleInvariantSerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/TurtleInvariantSerializer.java)
 * `ldbc.snb.datagen.serializer.personActivitySerializer`
   * default: [`ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVPersonActivitySerializer.java)
   * description: The class to serialize the persons and knows relationships of the network
+  * other options:
+    * [`ldbc.snb.datagen.serializer.snb.interactive.CSVMergeForeignPersonActivitySerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/CSVMergeForeignPersonActivitySerializer.java)
+    * [`ldbc.snb.datagen.serializer.snb.interactive.TurtlePersonActivitySerializer`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive/TurtlePersonActivitySerializer.java)
 * `ldbc.snb.datagen.serializer.compressed`
   * default: `false`
   * description: Specifies to compress the output data in gzip. 
