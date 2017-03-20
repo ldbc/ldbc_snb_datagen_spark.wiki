@@ -35,21 +35,24 @@ For each location (country) we have a set of names obtained from the givennameBy
 Place dictionary. First names are sorted by the name’s popularity: N 1, N 2, N 3, N 4, N 5, N 6,
 where N 1, N 3, N 5 are first names for male, and the others for female. The table below shows the
 popularity in increasing order per year period.
-```
-Time Period   
-1980 - 1985   
-1985 - 1990   
-```
-```
-Male Names
-[ N 1, N 3, N 5 ]   
-[ N 3, N 1, N 5 ]   
-```
-```
-Female Names   
-[ N 2, N 4, N 6 ]   
-[ N 4, N 2, N 6 ]   
-```
+
+  ```
+  Time Period   
+  1980 - 1985   
+  1985 - 1990   
+  ```
+
+  ```
+  Male Names
+  [ N 1, N 3, N 5 ]   
+  [ N 3, N 1, N 5 ]   
+  ```
+
+  ```
+  Female Names   
+  [ N 2, N 4, N 6 ]   
+  [ N 4, N 2, N 6 ]   
+  ```
 
 * The last name (attribute lastName) of a person is randomly selected from the values available in the
 dictionary surnameByCountryBirthPlace. The procedure considers a correlation with the country
