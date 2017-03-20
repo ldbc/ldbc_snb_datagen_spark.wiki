@@ -4,10 +4,11 @@ Contains the  name of the browser and its probability. Used to assign browsers t
 Used by BrowserDictionary.java
 
 Sample:
+
 ```
-    Chrome              0.279    
-    Internet Explorer   0.232    
-    Firefox             0.422    
+Chrome              0.279    
+Internet Explorer   0.232    
+Firefox             0.422    
 ```
 
 ## companiesByCountry.txt
@@ -34,6 +35,7 @@ Contains the abbreviation and the name of the country that its refer for. This i
 Used by IPAddressDictionary.java.
 
 Sample:
+
 ```
 ac   United Kingdom academic institutions   
 ad   Andorra   
@@ -47,12 +49,12 @@ Contains the countryId, the celebrityId and its cumulated probability of popular
 Used by TagDictionary.java
 
 Sample:
+
 ```
 0 0 0.27328605200945627   
 0 1 0.4884160756501182   
 0 2 0.649645390070922    
 ```
-
 
 ## dicLocation.txt
 
@@ -60,6 +62,7 @@ Contains the continent name, the country name, latd, longt, population and cumul
 Used by LocationDictionary.java
 
 Sample:
+
 ```
 Asia Afghanistan 35 69 15500000 0.0028010447    
 Africa Algeria   37  3 29100867 0.008059937    
@@ -72,13 +75,13 @@ Contains the tagId, the tagClassId, the tag name and the tag foaf:name. Used in 
 Used by TagDictionary.java
 
 Sample:
+
 ```
 0	349	    Hamid_Karzai	Hamid Karzai    
 1	211	            Rumi	Jalal ad-Dīn Muhammad Rumi    
 2	98	Mahmud_of_Ghazni	Yamīn al-Dawlah Abul-Qāṣim Maḥmūd Ibn Sebük Tegīn    
 3	336	Abbas_I_of_Persia	Shah ‘Abbās I    
 ```
-
 
 ## email.txt
 
@@ -109,7 +112,6 @@ Abkhazia  Maya             0  0  1
 Abkhazia  Diana Gurtskaya  1  0  1    
 Abkhazia  Diana            0  1  1    
 ```
-
 
 ## institutesCityByCountry.txt
 
