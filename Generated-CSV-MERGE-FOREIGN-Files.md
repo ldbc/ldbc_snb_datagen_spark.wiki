@@ -58,6 +58,7 @@ This set of files contain the properties of the nodes.
 **person\_speaks\_language.csv**
 
 Contains the languages each person speaks.
+
     Person.id(Long) | language(Long)    
 
 **person_email_emailaddress.csv**
