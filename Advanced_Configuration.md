@@ -100,7 +100,7 @@ This creates edges with the goal of obtaining a target clustering coefficient, b
 |ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient | 0.1 | The value of desired clustering coefficient|
 
 ## Date and DateTime formatting
-You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the (`DateFormatter` interface)[https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java], you can control the actual format of the timestamps. In your params.ini file, you can set the following option pointing to your implemented plugin as in the following example:
+You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the [`DateFormatter` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java), you can control the actual format of the timestamps. In your params.ini file, you can set the following option pointing to your implemented plugin as in the following example:
 
 ```
 ldbc.snb.datagen.serializer.dateFormatter:ldbc.snb.datagen.serializer.formatter.LongDateFormatter
