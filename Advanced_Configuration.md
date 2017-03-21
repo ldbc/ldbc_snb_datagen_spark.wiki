@@ -105,7 +105,12 @@ You can customize the way Dates and DateTimes are formatted in Datagen. By imple
 ```
 ldbc.snb.datagen.serializer.dateFormatter:ldbc.snb.datagen.serializer.formatter.LongDateFormatter
 ```
-We provide two default formatters: ldbc.snb.datagen.serializer.formatter.LongDateFormatter, which outputs both Dates and DateTimes as unix epochs in milliseconds; and ldbc.snb.datagen.serializer.formatter.StringFormatter, which outputs Date and DateTimes as strings. For this second formatter, the actual string format can be customized using the default Java way of specifying timestamp formats. For example:
+We provide two default formatters:
+
+* [`ldbc.snb.datagen.serializer.formatter.LongDateFormatter`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/LongDateFormatter.java), which outputs both Dates and DateTimes as unix epochs in milliseconds
+* [`ldbc.snb.datagen.serializer.formatter.StringFormatter`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/StringDateFormatter.java), which outputs Date and DateTimes as strings.
+
+For the `StringFormatter`, the actual string format can be customized using the default Java way of specifying timestamp formats. For example:
 
 ```
 ldbc.snb.datagen.serializer.formatter.StringDateFormatter.dateTimeFormat:"yyyy-MM-dd HH:mm:ss.SSS"
