@@ -117,7 +117,7 @@ ldbc.snb.datagen.serializer.formatter.StringDateFormatter.dateTimeFormat:"yyyy-M
 ```
 
 ## Custom weight computation
-The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the Person.PersonSimilarity interface (https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/objects/Person.java#L16). You can specify your actual implementation in your params.ini file, like in the following example:
+The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the [Person.PersonSimilarity interface](https://github.com/ldbc/ldbc_snb_datagen/blob/bbfbe67829cdf8cd27b7379805b808f9b7af1e7b/src/main/java/ldbc/snb/datagen/objects/Person.java#L75). You can specify your actual implementation in your params.ini file, like in the following example:
 
 ```
 ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.objects.similarity.GeoDistanceSimilarity
