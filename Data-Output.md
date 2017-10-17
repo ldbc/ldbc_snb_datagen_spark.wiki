@@ -9,4 +9,4 @@ Currently, by default we provide the [serializer classes](https://github.com/ldb
 
 * Use `CSVMergeForeign` for relational databases.
 * Use `CSV` for graph databases that support CSV import.
-* Use Turtle for RDF tools and graph-based tools that support it.
+* Use `Turtle` for RDF tools and graph-based tools that support it.
