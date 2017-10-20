@@ -2,6 +2,10 @@
 
 The compilation uses [Apache Maven 3](http://maven.apache.org) to automatically detect and download the necessary dependencies. We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script that both automatically compiles and executes the generator.
 
+## Workloads
+
+For the Interactive and the BI workloads, the LDBC SNB benchmarks use the same configuration (`snb.interactive.*` for scale factors and `ldbc.snb.datagen.serializer.snb.interactive.*` for serializers).
+
 ## Generator parameters
 
 The LDBC data generator is configured by means of the [`params.ini`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/params.ini) file, which is found at the LDBC data generator root folder. Set the parameters properly to meet your needs. There are two ways to configure the size of the desired data output: by setting the scale factor or by setting the number of persons, starting year and the number of years the data generated span. The `params.ini` file contains the following options:
