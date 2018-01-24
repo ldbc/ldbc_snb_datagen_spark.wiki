@@ -21,11 +21,11 @@ We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run
 Example configuration:
 
 ```bash
-export HADOOP_HOME=/home/user/hadoop-2.6.0/etc/hadoop
+export HADOOP_HOME=/home/<user>/hadoop-2.6.0/
 export LDBC_SNB_DATAGEN_HOME=`pwd`
 ```
 
-Finally, open `/home/user/hadoop-2.6.0/etc/hadoop/hadoop-env.sh` and set `JAVA_HOME` to point to your JDK folder.
+Finally, open `/home/<user>/hadoop-2.6.0/etc/hadoop/hadoop-env.sh` and set `JAVA_HOME` to point to your JDK folder.
 
 To make sure the Hadoop job does not run out of memory, increase the heap size to a sufficient value (see the [[Troubleshooting]] page for details). For SF1, 2 GBs is enough:
 
