@@ -67,16 +67,18 @@ This implements the MOEZipf distribution, which accepts the following parameters
 
 ## Edge Generation
 
-Similar to friendship degree distribution, Datagen defines an interface that can be implemented to change the way the knows edges are connected: ldbc.snb.datagen.generator.KnowsGenerator
+Similar to friendship degree distribution, Datagen defines an interface that can be implemented to change the way the knows edges are connected: `ldbc.snb.datagen.generator.KnowsGenerator`
 
 This interface defines three methods
-* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
-* generateKnows( ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index ): This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave identically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of the maximum number of desired edges. Finally, `step_index` is used to know at which edge generation step we are, and to index the percentages array.
+* `initialize(Configuration conf)`: This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
+* `generateKnows(ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index)`: This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave identically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of the maximum number of desired edges. Finally, `step_index` is used to know at which edge generation step we are, and to index the percentages array.
 
 In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you `params.ini` file:
+
 ```
 ldbc.snb.datagen.generator.knowsGenerator:<full java classpath of the implementation>
 ```
+
 Available knows generator implementations are:
 ```
 ldbc.snb.datagen.generator.RandomKnowsGenerator
@@ -90,14 +92,14 @@ The default generator is `ldbc.snb.datagen.generator.DistanceKnowsGenerator`
 This generator creates edges between the Persons in the block totally randomly, trying to respect their set degrees, using the configuration model graph generator.
 
 ### DistanceKnowsGenerator
-This is the original LDBC datagen edge generator process. This creates edges between persons in the block, with a probability based on their distance in the block
+This is the original LDBC Datagen edge generator process. This creates edges between persons in the block, with a probability based on their distance in the block
 
 ### ClusteringKnowsGenerator
 This creates edges with the goal of obtaining a target clustering coefficient, based on having a community structure. This generator accepts the following parameter
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient | 0.1 | The value of desired clustering coefficient|
+|`ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient` | 0.1 | The value of desired clustering coefficient|
 
 ## Date and DateTime formatting
 You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the [`DateFormatter` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java), you can control the actual format of the timestamps. In your `params.ini` file, you can set the following option pointing to your implemented plugin as in the following example:
