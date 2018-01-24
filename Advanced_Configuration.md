@@ -23,7 +23,7 @@ ldbc.snb.datagen.generator.distribution.ZipfDistribution
 ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
 ```
 
-The default distribution generator is ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
+The default distribution generator is `ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
 ### FacebookDegreeDistribution
 This implmenents a degree distribution that tries to model that observed in Facebook.
 
