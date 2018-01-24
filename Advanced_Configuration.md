@@ -32,38 +32,38 @@ This implmenents the Altmann Distribution, which accepts the following parameter
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha | 0.4577 | The value of the parameter alpha of the Altmann Distribution|
-|ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta | 0.0162 | The value of the parameter beta of the Altmann Distribution |
+|`ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha` | 0.4577 | The value of the parameter alpha of the Altmann Distribution|
+|`ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta` | 0.0162 | The value of the parameter beta of the Altmann Distribution |
 
 ### DiscreteWeibullDistribution
 This implements the Discrete Weibull distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.alpha | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
-|ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution |
+|`ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.alpha` | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
+|`ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p` | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution |
 
 ### GeoDistribution
 This implements the Geometric distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha | 0.12 | The value of the parameter alpha of the Geometric Distribution|
+|`ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha` | 0.12 | The value of the parameter alpha of the Geometric Distribution|
 
 ### ZipfDistribution
 This implements the Zipf distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the Zipf Distribution|
+|`ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
 ### MOEZipfDistribution
 This implements the MOEZipf distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.alpha | 1.7 | The value of the parameter alpha of the MOEZipf Distribution|
-|ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.delta | 1.5 | The value of the parameter delta of the MOEZipf Distribution|
+|`ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the MOEZipf Distribution|
+|`ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.delta` | 1.5 | The value of the parameter delta of the MOEZipf Distribution|
 
 ## Edge Generation
 
