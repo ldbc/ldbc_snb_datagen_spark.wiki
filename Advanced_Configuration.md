@@ -2,14 +2,14 @@ Datagen supports configuring some parts of the data generation process. This all
 
 ## Knows Degree Distribution
 
-Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: ldbc.snb.datagen.generator.distribution.DegreeDistribution
+Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: `ldbc.snb.datagen.generator.distribution.DegreeDistribution`
 
 This interface defines three methods:
-* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the person generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
-* reset( long seed ): This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the nextDegree() method after a call to reset with an identical seed, will procude the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
-* nextDegree(): This method is called each time we want to get a new degree for a Person.
+* `initialize(Configuration conf)`: This is called once an instance implementing the interface is created at the beginning of the person generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
+* `reset(long seed)`: This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the nextDegree() method after a call to reset with an identical seed, will produce the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
+* `nextDegree()`: This method is called each time we want to get a new degree for a Person.
 
-In order to tell Datagen to use a particular DegreeDistribution implementation, add the following line in you params.ini file:
+In order to tell Datagen to use a particular DegreeDistribution implementation, add the following line in you `params.ini` file:
 ```
 ldbc.snb.datagen.generator.distribution.degreeDistribution:<full java classpath of the implementation>
 ```
@@ -71,9 +71,9 @@ Similar to friendship degree distribution, Datagen defines an interface that can
 
 This interface defines three methods
 * initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
-* generateKnows( ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index ): This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave indentically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of they maximum number of desired edges. Finally, step is used to know at which edge generation step we are, and to index the percentages array.
+* generateKnows( ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index ): This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave identically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of the maximum number of desired edges. Finally, `step_index` is used to know at which edge generation step we are, and to index the percentages array.
 
-In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you params.ini file:
+In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you `params.ini` file:
 ```
 ldbc.snb.datagen.generator.knowsGenerator:<full java classpath of the implementation>
 ```
@@ -84,7 +84,7 @@ ldbc.snb.datagen.generator.DistanceKnowsGenerator
 ldbc.snb.datagen.generator.ClusteringKnowsGenerator
 ```
 
-The default generator is ldbc.snb.datagen.generator.DistanceKnowsGenerator
+The default generator is `ldbc.snb.datagen.generator.DistanceKnowsGenerator`
 
 ### RandomKnowsGenerator
 This generator creates edges between the Persons in the block totally randomly, trying to respect their set degrees, using the configuration model graph generator.
@@ -122,4 +122,4 @@ The computation of the weights on the edges of the person-knows-person subgraphs
 ```
 ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.objects.similarity.GeoDistanceSimilarity
 ```
-Currently provided plugins are: GeoDistanceSimilarity, which computes the weight based on how close are persons geographically, and InterestsSimilarity, where the weight is based on the common interests of both persons
+Currently provided plugins are: `GeoDistanceSimilarity`, which computes the weight based on how close are persons geographically, and `InterestsSimilarity`, where the weight is based on the common interests of both persons
