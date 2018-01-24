@@ -6,7 +6,7 @@ Datagen defines an interface to implement custom ways to generate friendship deg
 
 This interface defines three methods:
 * `initialize(Configuration conf)`: This is called once an instance implementing the interface is created at the beginning of the person generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
-* `reset(long seed)`: This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the nextDegree() method after a call to reset with an identical seed, will produce the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
+* `reset(long seed)`: This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the `nextDegree()` method after a call to reset with an identical seed, will produce the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
 * `nextDegree()`: This method is called each time we want to get a new degree for a Person.
 
 In order to tell Datagen to use a particular DegreeDistribution implementation, add the following line in you `params.ini` file:
