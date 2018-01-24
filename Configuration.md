@@ -21,7 +21,7 @@ We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run
 Example configuration:
 
 ```bash
-export HADOOP_HOME=/home/<user>/hadoop-2.6.0/
+export HADOOP_HOME=/home/<user>/hadoop-2.6.0
 export LDBC_SNB_DATAGEN_HOME=`pwd`
 ```
 
