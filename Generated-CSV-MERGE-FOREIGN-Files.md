@@ -1,6 +1,7 @@
 This serializer merges foreign keys of those relations with a cardinality of one, into the same file of the entity.
 
 ### Node files
+
 The following files contain information about the different nodes of the graph.
 
 **comment.csv**
@@ -42,9 +43,9 @@ Contains information about the posts, such as the image file it contains, the cr
 
 **tagclass.csv**
 
-Contains information about the different tag classes, such as the name and the url explaining the class.
+Contains information about the different tag classes, such as the name and the url explaining the class and also its superclass.
 
-    id(Long) | name(String) | url(String)
+    id(Long) | name(String) | url(String) | isSubclassOf(Long)
 
 **tag.csv**
 
@@ -69,14 +70,13 @@ Contains the emails each person has.
 
 ### Relationship files
 
-This files specify the relations between the different nodes.
+These files specify the relations between the different nodes.
 
 **forum_hasMember_person.csv**
 
 Contains the hasMember relationships, between forums and persons.
 
     Forum.id(Long) | Person.id(Long) | joinDate(DateTime)
-
 
 **forum_hasTag_tag.csv**
 
@@ -131,12 +131,6 @@ Contains the isPartOf relationships, between places and places.
 Contains the hasTag relationships, between posts and tags.
 
     Post.id(Long) | Tag.id(Long)
-
-**tagclass_isSubclassOf_tagclass.csv**
-
-Contains the isSubclassOf relationships, between tagClasses.
-
-    TagClass.id|TagClass.id
 
 **tag_hasType_tagclass.csv**
 
