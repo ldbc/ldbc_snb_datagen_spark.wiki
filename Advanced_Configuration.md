@@ -70,7 +70,7 @@ This implements the MOEZipf distribution, which accepts the following parameters
 Similar to friendship degree distribution, Datagen defines an interface that can be implemented to change the way the knows edges are connected: ldbc.snb.datagen.generator.KnowsGenerator
 
 This interface defines three methods
-* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the params.ini file, in the same way it is done for other parameters of Datagen.
+* initialize(Configuration conf): This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
 * generateKnows( ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index ): This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave identically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of the maximum number of desired edges. Finally, `step_index` is used to know at which edge generation step we are, and to index the percentages array.
 
 In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you `params.ini` file:
@@ -100,7 +100,7 @@ This creates edges with the goal of obtaining a target clustering coefficient, b
 |ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient | 0.1 | The value of desired clustering coefficient|
 
 ## Date and DateTime formatting
-You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the [`DateFormatter` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java), you can control the actual format of the timestamps. In your params.ini file, you can set the following option pointing to your implemented plugin as in the following example:
+You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the [`DateFormatter` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java), you can control the actual format of the timestamps. In your `params.ini` file, you can set the following option pointing to your implemented plugin as in the following example:
 
 ```
 ldbc.snb.datagen.serializer.dateFormatter:ldbc.snb.datagen.serializer.formatter.LongDateFormatter
@@ -117,7 +117,7 @@ ldbc.snb.datagen.serializer.formatter.StringDateFormatter.dateTimeFormat:"yyyy-M
 ```
 
 ## Custom weight computation
-The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the [Person.PersonSimilarity interface](https://github.com/ldbc/ldbc_snb_datagen/blob/bbfbe67829cdf8cd27b7379805b808f9b7af1e7b/src/main/java/ldbc/snb/datagen/objects/Person.java#L75). You can specify your actual implementation in your params.ini file, like in the following example:
+The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the [Person.PersonSimilarity interface](https://github.com/ldbc/ldbc_snb_datagen/blob/bbfbe67829cdf8cd27b7379805b808f9b7af1e7b/src/main/java/ldbc/snb/datagen/objects/Person.java#L75). You can specify your actual implementation in your `params.ini` file, like in the following example:
 
 ```
 ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.objects.similarity.GeoDistanceSimilarity
