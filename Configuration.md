@@ -22,13 +22,11 @@ Example configuration:
 
 ```bash
 export HADOOP_HOME=/home/<user>/hadoop-2.6.0
+# optional configurations
 export LDBC_SNB_DATAGEN_HOME=`pwd`
+export HADOOP_CLIENT_OPTS="-Xmx2G"
 ```
 
 Finally, open `/home/<user>/hadoop-2.6.0/etc/hadoop/hadoop-env.sh` and set `JAVA_HOME` to point to your JDK folder.
 
-To make sure the Hadoop job does not run out of memory, increase the heap size to a sufficient value (see the [[Troubleshooting]] page for details). For SF1, 2 GBs is enough:
-
-```bash
-export HADOOP_CLIENT_OPTS="-Xmx2G"
-```
+To make sure the Hadoop job does not run out of memory, increase the heap size (`-Xmx`) to a sufficient value (see the [[Troubleshooting]] page for details).
