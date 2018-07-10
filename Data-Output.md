@@ -7,6 +7,8 @@ DATAGEN provides a mechanism to implement the serialization of the datasets. It 
 
 Currently, by default we provide the [serializer classes](https://github.com/ldbc/ldbc_snb_datagen/tree/master/src/main/java/ldbc/snb/datagen/serializer/snb/interactive) for the `CSV`, `CSVMergeForeign` and `Turtle` formats. These are documented in the LDBC SNB benchmark [specification document](https://github.com/ldbc/ldbc_snb_docs). Some general guidelines:
 
-* Use `CSVMergeForeign` for relational databases.
 * Use `CSV` for graph databases that support CSV import.
+* Use `CSVComposite` for graph databases that support CSV import and composite data structures.
+* Use `CSVMergeForeign` for relational databases.
+* Use `CSVMergeForeignComposite` for relational databases that support composite data structures.
 * Use `Turtle` for RDF tools and graph-based tools that support it.
