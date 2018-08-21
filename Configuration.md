@@ -2,8 +2,10 @@
 The LDBC data generator uses Apache Hadoop version 2.6.0 and we not guarantee compatibility with newer releases. You can download Hadoop 2.6.0 from [here](http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz).
 
 To install Hadoop, untar `hadoop-2.6.0.tar.gz` to your `/home/<user>` folder (we will use `/home/<user>` for this example, but you can choose the folder that best fits your needs):
-```
+
+```console
 $ cd /home/<user>
+$ wget http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz
 $ tar xvfz hadoop-2.6.0.tar.gz
 ```
 This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up Hadoop in Pseudo-Distributed and Distributed modes, please visit this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html)  and this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) respectively.
