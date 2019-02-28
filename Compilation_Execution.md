@@ -59,6 +59,8 @@ Besides these parameters, Datagen supporst predefined configurations (numPersons
 * snb.interactive.100
 * snb.interactive.300
 * snb.interactive.1000
+* graphalytics.1
+* graphalytics.3
 * graphalytics.10
 * graphalytics.30
 * graphalytics.100
