@@ -124,4 +124,4 @@ The computation of the weights on the edges of the person-knows-person subgraphs
 ```
 ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.objects.similarity.GeoDistanceSimilarity
 ```
-Currently provided plugins are: `GeoDistanceSimilarity`, which computes the weight based on how close are persons geographically, and `InterestsSimilarity`, where the weight is based on the common interests of both persons
+Currently provided plugins are: `GeoDistanceSimilarity` (default), which computes the weight based on how close are persons geographically, and `InterestsSimilarity`, where the weight is based on the common interests of both persons
