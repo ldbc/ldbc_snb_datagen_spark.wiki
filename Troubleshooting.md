@@ -2,7 +2,7 @@ The goal of this page is to present frequent issues when executing the generator
 
 ### `java.lang.Throwable` child error
 
-This error arises specially when generating large datasets. Hadoop internally creates several files, threads and its memory footprint is often large. This issue usually appears when the linux ulimit settings are not set appropriately. To solve this problem, try to increase the following system limits:
+This error arises especially when generating large datasets. Hadoop internally creates several files, threads and its memory footprint is often large. This issue usually appears when the Linux `ulimit` settings are not set appropriately. To solve this problem, try to increase the following system limits:
 * stack size
 * number of opened files
 * number of maximum threads
@@ -33,4 +33,32 @@ Although it may appear that you have enough space in your HDFS system, some oper
   <name>hadoop.tmp.dir</name>
   <value>/path/to/dir</value>
 </property>
+```
+
+### Generic Exception
+
+This exception occurs when there is not enough memory avaialable:
+
+```console
+null
+java.lang.Exception
+	at ldbc.snb.datagen.hadoop.HadoopUpdateStreamSorterAndSerializer.run(HadoopUpdateStreamSorterAndSerializer.java:131)
+	at ldbc.snb.datagen.generator.LDBCDatagen.runGenerateJob(LDBCDatagen.java:198)
+	at ldbc.snb.datagen.generator.LDBCDatagen.main(LDBCDatagen.java:340)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.hadoop.util.RunJar.run(RunJar.java:221)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:136)
+Exception in thread "main" java.lang.Exception
+	at ldbc.snb.datagen.hadoop.HadoopUpdateStreamSorterAndSerializer.run(HadoopUpdateStreamSorterAndSerializer.java:131)
+	at ldbc.snb.datagen.generator.LDBCDatagen.runGenerateJob(LDBCDatagen.java:198)
+	at ldbc.snb.datagen.generator.LDBCDatagen.main(LDBCDatagen.java:340)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.hadoop.util.RunJar.run(RunJar.java:221)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:136)
 ```
