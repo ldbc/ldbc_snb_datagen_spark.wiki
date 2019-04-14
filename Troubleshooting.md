@@ -28,7 +28,7 @@ export HADOOP_CLIENT_OPTS="-Xmx4096m"
 
 Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place Hadoop uses to store these files has enough space available.
 
-In some versions (e.g. 0.2.6), this problem can manifest itself as a generic exception:
+In older versions (e.g. 0.2.6), this problem can manifest itself as a generic exception:
 
 ```console
 java.lang.Exception: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/spill0.out
