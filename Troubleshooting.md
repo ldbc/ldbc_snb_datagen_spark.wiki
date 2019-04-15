@@ -9,7 +9,7 @@ This error arises especially when generating large datasets. Hadoop internally c
 
 ### `java.lang.OutOfMemoryError`
 
-This error can be cause for both the reasons explained for the error above, but also for not setting the java options correctly. To increase the amount of memory Java can allocate for each childr, go to the `mapred-site.xml` file, which can be found into the `conf` folder of Hadoop, and set the following option to a larger value:
+This error can be cause for both the reasons explained for the error above, but also for not setting the java options correctly. To increase the amount of memory Java can allocate for each child, go to the `mapred-site.xml` file, which can be found into the `conf` folder of Hadoop, and set the following option to a larger value:
 
 ```xml
 <property>
@@ -26,7 +26,9 @@ export HADOOP_CLIENT_OPTS="-Xmx4096m"
 
 ### `java.io.IOException: No space left on device`
 
-Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place Hadoop uses to store these files has enough space available.
+Although it may appear that you have enough space in your filesystem for HDFS, some operations are performed (by default) using your temp directory. Be sure that the place Hadoop uses to store these files has enough space available.
+
+An example exception:
 
 ```console
 java.lang.Exception: org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: error in shuffle in OnDiskMerger - Thread to merge on-disk map-outputs
@@ -97,7 +99,7 @@ java.lang.Exception
         at org.apache.hadoop.util.RunJar.main(RunJar.java:136)
 ```
 
-To specify a place with ample space, add the following property into `core-site.xml` file:
+**Solution:** To specify a location with ample space, set the value of `hadoop.tmp.dir` by adding the following property into `core-site.xml` file:
 
 ```xml
 <property>
