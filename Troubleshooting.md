@@ -24,7 +24,7 @@ If you are running Hadoop locally, you also can set the `HADOOP_CLIENT_OPTS` env
 export HADOOP_CLIENT_OPTS="-Xmx4096m"
 ```
 
-### `java.io.IOException: No space left on device`, version 1
+### `java.io.IOException: No space left on device`
 
 Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place Hadoop uses to store these files has enough space available.
 
