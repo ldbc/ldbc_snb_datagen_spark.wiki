@@ -24,9 +24,41 @@ If you are running Hadoop locally, you also can set the `HADOOP_CLIENT_OPTS` env
 export HADOOP_CLIENT_OPTS="-Xmx4096m"
 ```
 
-### `java.io.IOException: No space left on device`
+### `java.io.IOException: No space left on device`, version 1
 
 Although it may appear that you have enough space in your HDFS system, some operations are performed using your local file system to store temporary files. Be sure that the place Hadoop uses to store these files has enough space available.
+
+```console
+java.lang.Exception: org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: error in shuffle in OnDiskMerger - Thread to merge on-disk map-outputs
+        at org.apache.hadoop.mapred.LocalJobRunner$Job.runTasks(LocalJobRunner.java:462)                                                                                             
+        at org.apache.hadoop.mapred.LocalJobRunner$Job.run(LocalJobRunner.java:529)                                                                                        
+Caused by: org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: error in shuffle in OnDiskMerger - Thread to merge on-disk map-outputs
+        at org.apache.hadoop.mapreduce.task.reduce.Shuffle.run(Shuffle.java:134)                                                                                                     
+        at org.apache.hadoop.mapred.ReduceTask.run(ReduceTask.java:376)                                                                                                    
+        at org.apache.hadoop.mapred.LocalJobRunner$Job$ReduceTaskRunnable.run(LocalJobRunner.java:319)                          
+        at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)                                                                                                   
+        at java.util.concurrent.FutureTask.run(FutureTask.java:266)                                                                                                        
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)                                      
+        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)                                                                                           
+        at java.lang.Thread.run(Thread.java:748)                                                                                                                                           
+Caused by: org.apache.hadoop.fs.FSError: java.io.IOException: No space left on device                                                                                      
+        at org.apache.hadoop.fs.RawLocalFileSystem$LocalFSFileOutputStream.write(RawLocalFileSystem.java:226)                   
+        at java.io.BufferedOutputStream.write(BufferedOutputStream.java:122)                                                                                                         
+        at org.apache.hadoop.fs.FSDataOutputStream$PositionCache.write(FSDataOutputStream.java:58)                                                                         
+        at java.io.DataOutputStream.write(DataOutputStream.java:107)                                                            
+        at org.apache.hadoop.mapred.IFileOutputStream.write(IFileOutputStream.java:88)                                                                                               
+        at org.apache.hadoop.fs.FSDataOutputStream$PositionCache.write(FSDataOutputStream.java:58)                                                                         
+        at java.io.DataOutputStream.write(DataOutputStream.java:107)                                                            
+        at org.apache.hadoop.mapred.IFile$Writer.append(IFile.java:245)                                                                                                              
+        at org.apache.hadoop.mapred.Merger.writeFile(Merger.java:210)                                                                                                      
+        at org.apache.hadoop.mapreduce.task.reduce.MergeManagerImpl$OnDiskMerger.merge(MergeManagerImpl.java:564)               
+        at org.apache.hadoop.mapreduce.task.reduce.MergeThread.run(MergeThread.java:94)                                                                                               
+Caused by: java.io.IOException: No space left on device                                                                                                                
+        at java.io.FileOutputStream.writeBytes(Native Method)                                                                                                         
+        at java.io.FileOutputStream.write(FileOutputStream.java:326)                          
+        at org.apache.hadoop.fs.RawLocalFileSystem$LocalFSFileOutputStream.write(RawLocalFileSystem.java:224)
+        ... 10 more
+```
 
 In older versions (e.g. 0.2.6), this problem can manifest itself as a generic exception:
 
@@ -76,7 +108,7 @@ To specify a place with ample space, add the following property into `core-site.
 
 ### Generic Exception
 
-This exception occurs when there is not enough memory avaialable:
+This exception occurs when there is not enough memory available:
 
 ```console
 null
