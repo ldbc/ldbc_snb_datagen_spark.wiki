@@ -1,4 +1,4 @@
-| release                                                               | D30 nodes | D30 edges  | D100 nodes | D100 edges  | D300 nodes | D300 edges  |
+| release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) |       N/A |        N/A |        N/A |         N/A |        N/A |         N/A |
 | [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) |       N/A |        N/A |        N/A |         N/A |        N/A |         N/A |
