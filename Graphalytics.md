@@ -10,3 +10,12 @@
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) |   592,500 | 30,338,404 |  1,670,000 | 101,747,778 |            |             |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) |   593,750 | 30,402,030 |  1,562,500 |  94,488,768 |            |             |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) |   593,750 | 30,402,030 |  1,562,500 |  94,488,768 |            |             |
+
+Key changes:
+
+* v0.2.1: scale factors for Graphalytics
+* v0.2.2: graphalytics.CSVPersonSerializerWithWeights serializer
+* v0.2.3: new/readjusted scale factors for Graphalytics
+* v0.2.4: tunable clustering coefficients
+* v0.2.6: graphalytics.CSVPersonSerializerExtended serializer
+* v0.2.7: gscale option
