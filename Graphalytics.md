@@ -27,12 +27,3 @@
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) |   592,500 | 30,338,404 |  1,670,000 | 101,747,778 |            |             |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) |   593,750 | 30,402,030 |  1,562,500 |  94,488,768 |            |             |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) |   593,750 | 30,402,030 |  1,562,500 |  94,488,768 |            |             |
-
-Key changes for DATAGEN regarding Graphalytics:
-
-* v0.2.1: scale factors for Graphalytics
-* v0.2.2: `graphalytics.CSVPersonSerializerWithWeights` serializer
-* v0.2.3: new scale factors for Graphalytics and readjusted existing ones
-* v0.2.4: tunable clustering coefficients with the `ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient` parameter
-* v0.2.6: `graphalytics.CSVPersonSerializerExtended` serializer
-* v0.2.7: gscale-based generation
