@@ -98,7 +98,7 @@ Besides these parameters, Datagen supports predefined configurations (`numPerson
 * `graphalytics.1000`
 * `graphalytics.3000`
 
-These scale factors are set by means of option `ldbc.snb.datagen.generator.scaleFactor`. Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, these later will have a higher priority.
+These scale factors are set by means of option `ldbc.snb.datagen.generator.scaleFactor`. Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, the latter will have a higher priority.
 
 An example of a configuration file (by number of persons, start year and number of years):
 
@@ -106,10 +106,11 @@ An example of a configuration file (by number of persons, start year and number 
 ldbc.snb.datagen.generator.numPersons:100000
 ldbc.snb.datagen.generator.numYears:3
 ldbc.snb.datagen.generator.startYear:2010
-ldbc.snb.datagen.serializer.compressed:false
+
 ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
 ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
 ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
+
 ldbc.snb.datagen.generator.numThreads:1
 ```
 
