@@ -73,9 +73,12 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
 * `ldbc.snb.datagen.serializer.updateStreams`
   * default: `false`
   * description: Specifies to generate the update streams of the network. If set to false, then the update portion of the network is output as static
+* `ldbc.snb.datagen.serializer.activity`
+  * default: `true`
+  * description: Specifies to generate a person's activity. Its value is `true` by default and for the SNB scale factors, and `false` for the Graphalytics scale factors.
 * `ldbc.snb.datagen.generator.numThreads`
   * default: `1`
-  * description: Sets the number of threads to use. Only works for pseudo-distributed mode
+  * description: Sets the number of threads to use. Only works for pseudo-distributed mode, see [Setup Hadoop](#setup-hadoop).
 
 Besides these parameters, Datagen supports predefined configurations (`numPersons`, `startYear`, `numYears`, `degreeDistribution`, etc.), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
