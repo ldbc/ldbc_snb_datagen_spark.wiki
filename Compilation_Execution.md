@@ -4,7 +4,7 @@ The compilation uses [Apache Maven 3](http://maven.apache.org) to automatically 
 
 ## Workloads
 
-For the Interactive and the BI workloads, the LDBC SNB benchmarks use the same configuration (`snb.interactive.*` for scale factors and `ldbc.snb.datagen.serializer.snb.interactive.*` for serializers).
+For the LDBC SNB Interactive and BI workloads, Datagen uses the same configuration parameters and classes (`snb.interactive.*` for scale factors and `ldbc.snb.datagen.serializer.snb.interactive.*` for serializers).
 
 ## Generator parameters
 
@@ -50,23 +50,23 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
   * default: `1`
   * description: Sets the number of threads to use. Only works for pseudo-distributed mode
 
-Besides these parameters, Datagen supporst predefined configurations (numPersons, startYear, numYears, degreeDistribution, etc...), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
+Besides these parameters, Datagen supports predefined configurations (`numPersons`, `startYear`, `numYears`, `degreeDistribution`, etc.), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
-* snb.interactive.1
-* snb.interactive.3
-* snb.interactive.10
-* snb.interactive.30
-* snb.interactive.100
-* snb.interactive.300
-* snb.interactive.1000
-* graphalytics.1
-* graphalytics.3
-* graphalytics.10
-* graphalytics.30
-* graphalytics.100
-* graphalytics.300
-* graphalytics.1000
-* graphalytics.3000
+* `snb.interactive.1`
+* `snb.interactive.3`
+* `snb.interactive.10`
+* `snb.interactive.30`
+* `snb.interactive.100`
+* `snb.interactive.300`
+* `snb.interactive.1000`
+* `graphalytics.1`
+* `graphalytics.3`
+* `graphalytics.10`
+* `graphalytics.30`
+* `graphalytics.100`
+* `graphalytics.300`
+* `graphalytics.1000`
+* `graphalytics.3000`
 
 These scale factors are set by means of option `ldbc.snb.datagen.generator.scaleFactor`. Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, these later will have a higher priority.
 
