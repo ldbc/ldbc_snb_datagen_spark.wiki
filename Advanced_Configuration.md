@@ -28,7 +28,7 @@ The default distribution generator is `ldbc.snb.datagen.generator.distribution.F
 This implements a degree distribution that tries to model that observed in Facebook.
 
 ### AltmannDistribution
-This implements the Altmann Distribution, which accepts the following parameters
+This implements the Altmann Distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
@@ -36,7 +36,7 @@ This implements the Altmann Distribution, which accepts the following parameters
 |`ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta` | 0.0162 | The value of the parameter beta of the Altmann Distribution |
 
 ### DiscreteWeibullDistribution
-This implements the Discrete Weibull distribution, which accepts the following parameters
+This implements the Discrete Weibull distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
@@ -44,21 +44,21 @@ This implements the Discrete Weibull distribution, which accepts the following p
 |`ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p` | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution |
 
 ### GeoDistribution
-This implements the Geometric distribution, which accepts the following parameters
+This implements the Geometric distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha` | 0.12 | The value of the parameter alpha of the Geometric Distribution|
 
 ### ZipfDistribution
-This implements the Zipf distribution, which accepts the following parameters
+This implements the Zipf distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
 ### MOEZipfDistribution
-This implements the MOEZipf distribution, which accepts the following parameters
+This implements the MOEZipf distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
