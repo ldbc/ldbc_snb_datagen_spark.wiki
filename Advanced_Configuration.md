@@ -25,10 +25,10 @@ ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
 
 The default distribution generator is `ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
 ### FacebookDegreeDistribution
-This implmenents a degree distribution that tries to model that observed in Facebook.
+This implements a degree distribution that tries to model that observed in Facebook.
 
 ### AltmannDistribution
-This implmenents the Altmann Distribution, which accepts the following parameters
+This implements the Altmann Distribution, which accepts the following parameters
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
