@@ -27,3 +27,7 @@
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) |   592,500 | 30,338,404 |  1,670,000 | 101,747,778 |  4,350,000 | 304,035,394 |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) |   593,750 | 30,402,030 |  1,562,500 | 94,488,768 |  4,281,250 | 299,298,877 |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) |   593,750 | 30,402,030 |  1,562,500 | 94,488,768 |  4,281,250 | 299,298,877 |
+
+### Converter scripts
+
+Scripts to convert the output files to Graphalytics-compatible vertex and edges files are available in the [`graph-format-conversion`](https://github.com/ldbc/ldbc_graphalytics/tree/master/bin/utils/graph-format-conversion) directory.
