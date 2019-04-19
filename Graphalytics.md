@@ -15,7 +15,7 @@
 
 ### Sizes of datasets with "Facebook distribution"
 
-These graphs can be automatically generated with the [`graphalytics-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/graphalytics-generate-old.sh) script.
+In the following table, we list the number of vertices/edges for Graphalytics graphs of scale factors 30, 100, 300, adhering to a "Facebook distribution". These graphs can be automatically generated with the [`graphalytics-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/graphalytics-generate-old.sh) script.
 
 | release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
