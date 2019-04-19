@@ -13,7 +13,9 @@
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 2017-10-17 | gscale-based generation                                         |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 2018-01-18 |                                                                 |
 
-### Sizes of datases with "Facebook distribution"
+### Sizes of datasets with "Facebook distribution"
+
+These graphs can be automatically generated with the [`graphalytics-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/graphalytics-generate-old.sh) script.
 
 | release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
