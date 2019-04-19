@@ -1,5 +1,7 @@
 ### Changes
 
+The following table contains the DATAGEN releases and the changes they introduced related to Graphalytics graphs.
+
 | release                                                               | date       | changes                                                         | 
 | :-------------------------------------------------------------------: | ---------- | --------------------------------------------------------------- |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) | 2015-04-27 |                                                                 |
