@@ -32,6 +32,8 @@ In the following table, we list the number of vertices/edges for Graphalytics gr
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) |   593,750 | 30,402,030 |  1,562,500 | 94,488,768 |  4,281,250 | 299,298,877 |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) |   593,750 | 30,402,030 |  1,562,500 | 94,488,768 |  4,281,250 | 299,298,877 |
 
+Additionally, between versions 0.2.6 and 0.2.7, at commits [`02c322d`](02c322d51d6a6946f8895b678748d75bc7d08cd0) and [`e0a9f63`](e0a9f63d99a25be07f16c21c50f40ee3a78e4835) the code contained a bug that caused it to generate an incorrect distribution. For example, the D30 dataset had 593,750 edges (the same value as the all versions from 0.2.7), but with 30,374,544 edges instead of 30,402,030. This issue was fixed in [`e54c8b6`](e54c8b62ee4cf509ae47f43077d8e46b08576b2e).
+
 ### Converter scripts
 
-Scripts to convert the output files to Graphalytics-compatible vertex and edges files are available in the [`graph-format-conversion`](https://github.com/ldbc/ldbc_graphalytics/tree/master/bin/utils/graph-format-conversion) directory.
+Scripts to convert the output files to Graphalytics-compatible vertex and edge files are available in the [`graph-format-conversion`](https://github.com/ldbc/ldbc_graphalytics/tree/master/bin/utils/graph-format-conversion) directory.
