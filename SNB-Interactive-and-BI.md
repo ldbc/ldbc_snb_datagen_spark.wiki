@@ -1,0 +1,23 @@
+### Sizes of SNB datasets
+
+In the following table, we list the number of vertices/edges for SNB graphs of scale factors 30, 100, 300, adhering to a "Facebook distribution". These graphs can be automatically generated with the [`snb-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/snb-generate-old.sh) script, which uses the following parameter file:
+
+```console
+ldbc.snb.datagen.generator.scaleFactor:snb.interactive.$SCALE_FACTOR
+ldbc.snb.datagen.serializer.personSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonSerializer
+ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVInvariantSerializer
+ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
+```
+
+| release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
+| :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
+| [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) | 
+| [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) | 
+| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | 
+| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | 
+| [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 
+| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 
+| [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 
+| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 
+| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 
+| [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 
