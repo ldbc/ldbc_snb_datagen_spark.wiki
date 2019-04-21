@@ -9,7 +9,7 @@ ldbc.snb.datagen.serializer.invariantSerializer:ldbc.snb.datagen.serializer.snb.
 ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer.snb.interactive.CSVPersonActivitySerializer
 ```
 
-| release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
+| release                                                               | D1/V      | D1/E       | D3/V       | D3/E        | D10/V      | D10/E       |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) | 
 | [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) | 
@@ -22,7 +22,7 @@ ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 
 
-| release                                                               | D1/V      | D1/E       | D3/V       | D3/E        | D10/V      | D10/E       |
+| release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) | 
 | [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) | 
