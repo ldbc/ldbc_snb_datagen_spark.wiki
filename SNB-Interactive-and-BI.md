@@ -12,14 +12,14 @@ ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer
 
 | release                                                               | D1/V      | D1/E       | D3/V       | D3/E        | D10/V      | D10/E       |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
-| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | 9,987 | 177,149 | 24,474 543,858 | 66,111 | 1,869,201 |
-| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | 9,959 | 183,698 | 24,471 574,421 | 66,057 | 1,979,118 |
-| [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 9,959 | 183,698 | 24,471 574,421 | 66,057 | 1,979,118 |
-| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 9,959 | 183,333 | 24,471 573,625 | 66,057 | 1,973,294 |
-| [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 9,959 | 183,333 | 24,471 573,625 | 66,057 | 1,973,294 |
-| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 9,892 | 180,832 | 24,328 566,528 | 65,645 | 1,947,406 |
-| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 9,892 | 180,623 | 24,328 565,247 | 65,645 | 1,938,516 |
-| [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 9,892 | 180,623 | 24,328 565,247 | 65,645 | 1,938,516 |
+| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | 9,987 | 177,149 | 24,474 | 543,858 | 66,111 | 1,869,201 |
+| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | 9,959 | 183,698 | 24,471 | 574,421 | 66,057 | 1,979,118 |
+| [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 9,959 | 183,698 | 24,471 | 574,421 | 66,057 | 1,979,118 |
+| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 9,959 | 183,333 | 24,471 | 573,625 | 66,057 | 1,973,294 |
+| [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 9,959 | 183,333 | 24,471 | 573,625 | 66,057 | 1,973,294 |
+| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 9,892 | 180,832 | 24,328 | 566,528 | 65,645 | 1,947,406 |
+| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 9,892 | 180,623 | 24,328 | 565,247 | 65,645 | 1,938,516 |
+| [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 9,892 | 180,623 | 24,328 | 565,247 | 65,645 | 1,938,516 |
 
 | release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
