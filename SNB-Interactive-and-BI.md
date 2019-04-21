@@ -1,6 +1,6 @@
 ### Sizes of SNB datasets
 
-In the following table, we list the number of vertices/edges for SNB graphs of scale factors 30, 100, 300, adhering to a "Facebook distribution". These graphs can be automatically generated with the [`snb-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/snb-generate-old.sh) script, which uses the following parameter file:
+In the following table, we list the number of vertices/edges for SNB graphs of scale factors 1, 3, 10, 30, 100, 300 for the `snb.interactive` scale factor option (used for both the Interactive and the BI workload). These graphs can be automatically generated with the [`snb-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/snb-generate-old.sh) script, which uses the following parameter file:
 
 ```console
 ldbc.snb.datagen.generator.scaleFactor:snb.interactive.$SCALE_FACTOR
