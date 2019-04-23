@@ -3,7 +3,7 @@
 The following table contains the DATAGEN releases and the changes they introduced related to Graphalytics graphs.
 
 | release                                                               | date       | changes                                                         | 
-| :-------------------------------------------------------------------: | ---------- | --------------------------------------------------------------- |
+| :-------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) | 2015-04-27 |                                                                 |
 | [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) | 2015-04-08 |                                                                 |
 | [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | 2015-04-20 | scale factors for Graphalytics                                  |
@@ -12,7 +12,7 @@ The following table contains the DATAGEN releases and the changes they introduce
 | [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 2015-11-02 | tunable clustering coefficients                                 |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 2015-11-03 |                                                                 |
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 2016-06-20 | `graphalytics.CSVPersonSerializerExtended` serializer           |
-| [0.2.6.1](https://github.com/ldbc/ldbc_snb_datagen/commit/02c322d51d6a6946f8895b678748d75bc7d08cd0) | 2017-07-11 | initial implementation of gscale-based generation |
+| [0.2.6.1](https://github.com/ldbc/ldbc_snb_datagen/commit/02c322d51d6a6946f8895b678748d75bc7d08cd0) | 2017-07-11 | gscale-based generation (initial implementation) |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 2017-10-17 | gscale-based generation                                         |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 2018-01-18 |                                                                 |
 
@@ -21,7 +21,7 @@ The following table contains the DATAGEN releases and the changes they introduce
 In the following table, we list the number of vertices/edges for Graphalytics graphs of scale factors 30, 100, 300, adhering to a "Facebook distribution". These graphs can be automatically generated with the [`graphalytics-generate-old.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/graphalytics-generate-old.sh) script.
 
 | release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
-| :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
+| :-------------------------------------------------------------------- | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
 | [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0) |       N/A |        N/A |        N/A |         N/A |        N/A |         N/A |
 | [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0) |       N/A |        N/A |        N/A |         N/A |        N/A |         N/A |
 | [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) |   650,000 | 30,845,741 |  1,800,000 |  99,689,585 |  4,800,000 | 299,646,264 |
