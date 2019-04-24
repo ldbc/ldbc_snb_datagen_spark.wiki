@@ -27,7 +27,7 @@ In the following table, we list the number of vertices/edges for Graphalytics gr
 | [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) |   650,000 | 30,845,741 |  1,800,000 |  99,689,585 |  4,800,000 | 299,646,264 |
 | [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) |   **592,500** | **29,970,158** |  **1,670,000** | **100,291,564** |  **4,350,000** | **299,446,981** |
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) |   592,500 | 29,970,158 |  1,670,000 | 100,291,564 |  4,350,000 | 299,446,981 |
-| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) |   **592,500** | **30,361,660** |  1,670,000 | **101,716,179** |  4,350,000 | **304,036,710** |
+| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) |   592,500 | **30,361,660** |  1,670,000 | **101,716,179** |  4,350,000 | **304,036,710** |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) |   592,500 | 30,361,660 |  1,670,000 | 101,716,179 |  4,350,000 | 304,036,710 |
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) |   592,500 | **30,338,404** |  1,670,000 | **101,747,778** |  4,350,000 | **304,035,394** |
 | [0.2.6.1](https://github.com/ldbc/ldbc_snb_datagen/commit/02c322d51d6a6946f8895b678748d75bc7d08cd0) | **593,750** | **30,374,544** | **1,562,500** | **94,415,527** | **4,281,250** | **299,248,729** |
