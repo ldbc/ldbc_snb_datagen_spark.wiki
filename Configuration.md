@@ -8,7 +8,7 @@ $ cd /home/<user>
 $ wget http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz
 $ tar xvfz hadoop-2.6.0.tar.gz
 ```
-This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up Hadoop in Pseudo-Distributed and Distributed modes, please visit this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html)  and this [page](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) respectively.
+This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html) and the  [Cluster Setup](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
 
 ## Configuring the `run.sh` script
 
