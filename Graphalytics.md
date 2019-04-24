@@ -12,7 +12,7 @@ The following table contains the DATAGEN releases and their changes related to G
 | [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 2015-11-02 | tunable clustering coefficients                                 |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 2015-11-03 |                                                                 |
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 2016-06-20 | `graphalytics.CSVPersonSerializerExtended` serializer           |
-| [0.2.6.1](https://github.com/ldbc/ldbc_snb_datagen/commit/02c322d51d6a6946f8895b678748d75bc7d08cd0) | 2017-07-11 | gscale-based generation (initial implementation) |
+| [0.2.7-beta](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7-beta) | 2017-07-11 | gscale-based generation (initial implementation) |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 2017-10-17 | gscale-based generation (stable implementation) |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 2018-01-18 |                                                                 |
 
@@ -30,7 +30,7 @@ In the following table, we list the number of vertices/edges for Graphalytics gr
 | [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) |   592,500 | **30,361,660** |  1,670,000 | **101,716,179** |  4,350,000 | **304,036,710** |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) |   592,500 | 30,361,660 |  1,670,000 | 101,716,179 |  4,350,000 | 304,036,710 |
 | [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) |   592,500 | **30,338,404** |  1,670,000 | **101,747,778** |  4,350,000 | **304,035,394** |
-| [0.2.6.1](https://github.com/ldbc/ldbc_snb_datagen/commit/02c322d51d6a6946f8895b678748d75bc7d08cd0) | **593,750** | **30,374,544** | **1,562,500** | **94,415,527** | **4,281,250** | **299,248,729** |
+| [0.2.7-beta](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7-beta) | **593,750** | **30,374,544** | **1,562,500** | **94,415,527** | **4,281,250** | **299,248,729** |
 | [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) |   593,750 | **30,402,030** |  1,562,500 | **94,488,768** |  4,281,250 | **299,298,877** |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) |   593,750 | 30,402,030 |  1,562,500 | 94,488,768 |  4,281,250 | 299,298,877 |
 
