@@ -1,6 +1,6 @@
 ### Changes
 
-The following table contains the DATAGEN releases and the changes they introduced related to Graphalytics graphs.
+The following table contains the DATAGEN releases and their changes related to Graphalytics graphs.
 
 | release                                                               | date       | changes                                                         | 
 | :-------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- |
