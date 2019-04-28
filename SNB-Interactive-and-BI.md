@@ -28,6 +28,6 @@ ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 166,502 | 6,144,843 | 451,494 | 20,361,355 | | |
 | [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 166,502 | 6,119,507 | 451,494 | 20,231,297 | | |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 166,502 | 6,119,507 | 451,494 | 20,231,297 | | |
-| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 165,430 | 6,057,566 | 448,626 | 19,999,539 | | |
-| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 165,430 | 6,017,657 | 448,626 | 19,941,198 | | |
+| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 165,430 | 6,057,566 | 448,626 | 19,999,539 | 1,128,069 | 59,610,694 |
+| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 165,430 | 6,017,657 | 448,626 | 19,941,198 | 1,128,069 | 59,459,074 |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 165,430 | 6,017,657 | 448,626 | 19,941,198 | | |
