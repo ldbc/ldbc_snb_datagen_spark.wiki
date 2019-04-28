@@ -12,22 +12,22 @@ ldbc.snb.datagen.serializer.personActivitySerializer:ldbc.snb.datagen.serializer
 
 | release                                                               | D1/V      | D1/E       | D3/V       | D3/E        | D10/V      | D10/E       |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
-| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | *9,987* | *177,149* | *24,474* | *543,858* | *66,111* | *1,869,201* |
-| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | *9,959* | *183,698* | *24,471* | *574,421* | *66,057* | *1,979,118* |
+| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | **9,987** | **177,149** | **24,474** | **543,858** | **66,111** | **1,869,201** |
+| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | **9,959** | **183,698** | **24,471** | **574,421** | **66,057** | **1,979,118** |
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 9,959 | 183,698 | 24,471 | 574,421 | 66,057 | 1,979,118 |
-| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 9,959 | *183,333* | 24,471 | *573,625* | 66,057 | *1,973,294* |
+| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 9,959 | **183,333** | 24,471 | **573,625** | 66,057 | **1,973,294** |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 9,959 | 183,333 | 24,471 | 573,625 | 66,057 | 1,973,294 |
-| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | *9,892* | *180,832* | *24,328* | *566,528* | *65,645* | *1,947,406* |
-| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 9,892 | *180,623* | 24,328 | *565,247* | 65,645 | *1,938,516* |
+| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | **9,892** | **180,832** | **24,328** | **566,528** | **65,645** | **1,947,406** |
+| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 9,892 | **180,623** | 24,328 | **565,247** | 65,645 | **1,938,516** |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 9,892 | 180,623 | 24,328 | 565,247 | 65,645 | 1,938,516 |
 
 | release                                                               | D30/V     | D30/E      | D100/V     | D100/E      | D300/V     | D300/E      |
 | :-------------------------------------------------------------------: | --------: | ---------: | ---------: | ----------: | ---------: | ----------: |
-| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | 166,796 | 5,760,059 | 1,136,127 | 56,578,588 | | |
-| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | 166,502 | 6,144,843 | 451,494 | 20,361,355 | | |
+| [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1) | **166,796** | **5,760,059** | **1,136,127** | **56,578,588** | | |
+| [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2) | **166,502** | **6,144,843** | **451,494** | **20,361,355** | | |
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3) | 166,502 | 6,144,843 | 451,494 | 20,361,355 | | |
-| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 166,502 | 6,119,507 | 451,494 | 20,231,297 | | |
+| [0.2.4](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.4) | 166,502 | **6,119,507** | 451,494 | **20,231,297** | | |
 | [0.2.5](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.5) | 166,502 | 6,119,507 | 451,494 | 20,231,297 | | |
-| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | 165,430 | 6,057,566 | 448,626 | 19,999,539 | 1,128,069 | 59,610,694 |
-| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 165,430 | 6,017,657 | 448,626 | 19,941,198 | 1,128,069 | 59,459,074 |
+| [0.2.6](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.6) | **165,430** | **6,057,566** | **448,626** | **19,999,539** | **1,128,069** | **59,610,694** |
+| [0.2.7](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.7) | 165,430 | **6,017,657** | 448,626 | **19,941,198** | 1,128,069 | **59,459,074** |
 | [0.2.8](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.8) | 165,430 | 6,017,657 | 448,626 | 19,941,198 | | |
