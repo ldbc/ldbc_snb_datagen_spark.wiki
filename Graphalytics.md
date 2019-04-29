@@ -4,8 +4,6 @@ The following table contains the DATAGEN releases and their changes related to G
 
 | release                                                                     | date       | changes                                                         |
 |:----------------------------------------------------------------------------|------------|-----------------------------------------------------------------|
-| [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0)       | 2015-04-27 |                                                                 |
-| [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0)       | 2015-04-08 |                                                                 |
 | [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1)       | 2015-04-20 | scale factors for Graphalytics                                  |
 | [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2)       | 2015-10-27 | `graphalytics.CSVPersonSerializerWithWeights` serializer        |
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3)       | 2015-10-27 | new scale factors for Graphalytics and readjusted existing ones |
@@ -22,8 +20,6 @@ In the following table, we list the number of vertices/edges for Graphalytics gr
 
 | release                                                                     |       D30/V |          D30/E |        D100/V |          D100/E |        D300/V |          D300/E |
 |:----------------------------------------------------------------------------|------------:|---------------:|--------------:|----------------:|--------------:|----------------:|
-| [0.1.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.1.0)       |         N/A |            N/A |           N/A |             N/A |           N/A |             N/A |
-| [0.2.0](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.0)       |         N/A |            N/A |           N/A |             N/A |           N/A |             N/A |
 | [0.2.1](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.1)       | **650,000** | **30,845,741** | **1,800,000** |  **99,689,585** | **4,800,000** | **299,646,264** |
 | [0.2.2](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.2)       | **592,500** | **29,970,158** | **1,670,000** | **100,291,564** | **4,350,000** | **299,446,981** |
 | [0.2.3](https://github.com/ldbc/ldbc_snb_datagen/releases/tag/v0.2.3)       |     592,500 |     29,970,158 |     1,670,000 |     100,291,564 |     4,350,000 |     299,446,981 |
