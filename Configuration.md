@@ -99,6 +99,8 @@ Besides these parameters, Datagen supports predefined configurations (`numPerson
 * `graphalytics.300`
 * `graphalytics.1000`
 * `graphalytics.3000`
+* `graphalytics.10000`
+* `graphalytics.30000`
 
 These scale factors are set by means of option `ldbc.snb.datagen.generator.scaleFactor`. Scale factors are loaded at the beginning of params.ini parsing. Comment with "#" other options affecting the amount of data generated not to conflict with them. If both the scale factor and the number of persons, start year or number of years are set, the latter will have a higher priority.
 
