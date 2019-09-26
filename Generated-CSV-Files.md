@@ -140,7 +140,7 @@ Contains the knows relationships, between persons and persons.
 
 Contains the likes relationships, between persons and comments. It also includes the creation date of the like.
 
-    Person.id(Long) | Post.id(Long) | creationDate(DateTime)
+    Person.id(Long) | Comment.id(Long) | creationDate(DateTime)
 
 **person_likes_post.csv**
 
