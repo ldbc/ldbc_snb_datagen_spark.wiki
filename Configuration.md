@@ -82,6 +82,8 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
 
 Besides these parameters, Datagen supports predefined configurations (`numPersons`, `startYear`, `numYears`, `degreeDistribution`, etc.), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
+* `snb.interactive.0.1`
+* `snb.interactive.0.3`
 * `snb.interactive.1`
 * `snb.interactive.3`
 * `snb.interactive.10`
