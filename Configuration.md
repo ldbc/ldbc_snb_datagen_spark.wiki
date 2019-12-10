@@ -21,6 +21,10 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     cd hadoop-3.2.1
     sed -i "s|<configuration>|<configuration><property><name>fs.defaultFS</name><value>hdfs://localhost:9000</value></property>|" etc/hadoop/core-site.xml
     sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
+    sed -i "s|<configuration>|<configuration><name>mapred.child.java.opts</name><value>-Xmx4G</value>|" etc/hadoop/mapred-site.xml
+    #optional if you're /tmp is low on space
+    #mkdir hadoop-tmp
+    #sed -i "s|<configuration>|<configuration><property><name>hadoop.tmp.dir</name><value>`pwd`/hadoop-tmp</value></property>|" etc/hadoop/core-site.xml
     echo "export JAVA_HOME=$JAVA_HOME" >> etc/hadoop/hadoop-env.sh
     sbin/stop-dfs.sh
     echo 'Y' | bin/hdfs namenode -format
