@@ -14,7 +14,7 @@ This error can be cause for both the reasons explained for the error above, but 
 ```xml
 <property>
   <name>mapred.child.java.opts</name>
-  <value>-Xmx4096m</value>
+  <value>-Xmx4G</value>
 </property>
 ```
 
