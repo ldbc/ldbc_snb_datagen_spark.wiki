@@ -1,5 +1,5 @@
 ## Setup Hadoop
-The LDBC data generator uses Apache Hadoop version 2.6.0 and we not guarantee compatibility with newer releases. You can download Hadoop 2.6.0 from [here](http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz).
+The LDBC data generator uses [Apache Hadoop 2.6.0](http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz).
 
 To install Hadoop, untar `hadoop-2.6.0.tar.gz` to your `/home/<user>` folder (we will use `/home/<user>` for this example, but you can choose the folder that best fits your needs):
 
@@ -8,7 +8,7 @@ $ cd /home/<user>
 $ wget http://archive.apache.org/dist/hadoop/core/hadoop-2.6.0/hadoop-2.6.0.tar.gz
 $ tar xvfz hadoop-2.6.0.tar.gz
 ```
-This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start up Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html) and the  [Cluster Setup](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
+This will create a directory named `hadoop-2.6.0` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/SingleCluster.html) and the [Cluster Setup](https://hadoop.apache.org/docs/r2.6.0/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
 
 ## Configuring the `run.sh` script
 
@@ -78,7 +78,7 @@ The LDBC data generator is configured by means of the [`params.ini`](https://git
   * description: Specifies to generate a person's activity. Its value is `true` by default and for the SNB scale factors, and `false` for the Graphalytics scale factors.
 * `ldbc.snb.datagen.generator.numThreads`
   * default: `1`
-  * description: Sets the number of threads to use. Only works for pseudo-distributed mode, see [Setup Hadoop](#setup-hadoop).
+  * description: Sets the number of threads to use. Only works for pseudo-distributed mode, see Section ["Setup Hadoop"](#setup-hadoop).
 
 Besides these parameters, Datagen supports predefined configurations (`numPersons`, `startYear`, `numYears`, `degreeDistribution`, etc.), named scale factors, which serve to generate data at different scales for specific benchmarks such as the LDBC SNB or Graphalytics. The semantics of scale factors depend on the benchmark they belong to. Currently, the following scale factors are defined:
 
