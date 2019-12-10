@@ -10,6 +10,29 @@ $ tar xvfz hadoop-3.2.1.tar.gz
 ```
 This will create a directory named `hadoop-3.2.1` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html) and the [Cluster Setup](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
 
+If you need a pseudo-distributed setup (which allows using multiple threads) and would rather skip tinkering with Hadoop settings, we have compiled these short instructions to help you out:
+
+1. Make sure `ssh localhost` works, by following [these instructions](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html#Setup_passphraseless_ssh).
+
+1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run this scripts:
+
+```bash
+cd hadoop-3.2.1
+sed -i "s|<configuration>|<configuration><property><name>fs.defaultFS</name><value>hdfs://localhost:9000</value></property>|" etc/hadoop/core-site.xml
+sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
+echo "export JAVA_HOME=$JAVA_HOME" >> etc/hadoop/hadoop-env.sh
+sbin/stop-dfs.sh
+bin/hdfs namenode -format
+sbin/start-dfs.sh
+cd ..
+```
+
+1. Set the number of threads. For example, to get 8 threads, run:
+
+```bash
+echo "ldbc.snb.datagen.generator.numThreads:8" >> params.ini
+```
+
 ## Configuring the `run.sh` script
 
 The main configuration is through the file `params.ini` in the `ldbc_snb_datagen`  directory.
