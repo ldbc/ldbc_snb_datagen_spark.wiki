@@ -21,7 +21,7 @@ This error can be cause for both the reasons explained for the error above, but 
 If you are running Hadoop locally, you also can set the `HADOOP_CLIENT_OPTS` environment variable:
 
 ```bash
-export HADOOP_CLIENT_OPTS="-Xmx4096m"
+export HADOOP_CLIENT_OPTS="-Xmx4G"
 ```
 
 ### `java.io.IOException: No space left on device`
