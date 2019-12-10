@@ -23,7 +23,7 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
     echo "export JAVA_HOME=$JAVA_HOME" >> etc/hadoop/hadoop-env.sh
     sbin/stop-dfs.sh
-    bin/hdfs namenode -format
+    echo 'Y' | bin/hdfs namenode -format
     sbin/start-dfs.sh
     cd ..
     ```
