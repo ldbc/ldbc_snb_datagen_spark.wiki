@@ -11,11 +11,12 @@ $ tar xvfz hadoop-3.2.1.tar.gz
 
 This will create a directory named `hadoop-3.2.1` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html) and the [Cluster Setup](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
 
+### Pseudo-distributed Hadoop
 If you need a pseudo-distributed setup (which allows using multiple threads) and would rather skip tinkering with Hadoop settings, we have compiled these short instructions to help you out:
 
 1. Make sure `ssh localhost` works, by following [these instructions](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html#Setup_passphraseless_ssh).
 
-1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run this scripts:
+1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run this instructions:
 
     ```bash
     cd hadoop-3.2.1
