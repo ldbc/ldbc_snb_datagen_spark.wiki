@@ -37,6 +37,9 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     echo 'Y' | bin/hdfs namenode -format
     sbin/start-dfs.sh
     cd ..
+
+    # reduce clutter in the Hadoop output (n.b. setting log levels in mapred-conf.xml does not yield the expected result)
+    export HADOOP_LOGLEVEL=ERROR
     ```
 
 1. Set the number of threads. For example, to get 8 threads, run:
