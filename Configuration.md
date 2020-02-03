@@ -3,10 +3,9 @@ The LDBC data generator uses [Apache Hadoop 3.2.1](http://archive.apache.org/dis
 
 To install Hadoop, untar `hadoop-3.2.1.tar.gz` to your `/home/<user>` folder (we will use `/home/<user>` for this example, but you can choose the folder that best fits your needs):
 
-```console
-$ cd /home/<user>
-$ wget http://archive.apache.org/dist/hadoop/core/hadoop-3.2.1/hadoop-3.2.1.tar.gz
-$ tar xvfz hadoop-3.2.1.tar.gz
+```bash
+wget http://archive.apache.org/dist/hadoop/core/hadoop-3.2.1/hadoop-3.2.1.tar.gz
+tar xvfz hadoop-3.2.1.tar.gz
 ```
 
 This will create a directory named `hadoop-3.2.1` in your home folder. Hadoop can be configured to run in three different modes: Standalone, Pseudo-Distributed and Distributed modes. By default, Hadoop is configured to run in Standalone mode, which can only have, at most, one reducer per job and it is intended for debugging purposes. To configure and start Hadoop in Pseudo-Distributed and Distributed modes, please visit the [Single Node Cluster](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html) and the [Cluster Setup](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/ClusterSetup.html) pages, respectively.
