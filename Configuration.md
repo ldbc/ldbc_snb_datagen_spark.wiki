@@ -20,11 +20,11 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
 
     ```bash
     cd hadoop-3.2.1
-    # core-site
+    # core-site.xml
     sed -i "s|<configuration>|<configuration><property><name>fs.defaultFS</name><value>hdfs://localhost:9000</value></property>|" etc/hadoop/core-site.xml
-    # hdfs-site
+    # hdfs-site.xml
     sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
-    # mapred-site
+    # mapred-site.xml
     sed -i "s|<configuration>|<configuration><property><name>mapred.child.java.opts</name><value>-Xmx12G</value></property>|" etc/hadoop/mapred-site.xml
     sed -i "s|<configuration>|<configuration><property><name>mapreduce.map.log.level</name><value>OFF</value></property>|" etc/hadoop/mapred-site.xml
     sed -i "s|<configuration>|<configuration><property><name>mapreduce.reduce.log.level</name><value>OFF</value></property>|" etc/hadoop/mapred-site.xml
