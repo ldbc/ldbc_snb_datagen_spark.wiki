@@ -42,6 +42,8 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     export HADOOP_LOGLEVEL=ERROR
     ```
 
+TODO: the above version does not use YARN and does not parallelize well. Fix it.
+
 1. Set the number of threads. For example, to get 8 threads, run:
 
     ```bash
@@ -56,7 +58,9 @@ You can set multiple options as listed in [Advanced Configuration](https://githu
 We provide a [`run.sh`](https://github.com/ldbc/ldbc_snb_datagen/blob/master/run.sh) script to ease the execution of Hadoop. The following variables are used to configure the script:
 * `HADOOP_HOME`: points to where Hadoop was installed. Following our example, this folder is `~/hadoop-3.2.1`.
 * `LDBC_SNB_DATAGEN_HOME`: points to the LDBC data generator folder.
-* `PARAM_GENERATION` [no longer used as of 0.2.6]: indicates whether the parameters for SNB queries are generated. You should only use it with standard scaleFactor (e.g., SF 1). Always disable `PARAM_GENERATION` when using the data generator for non-standard input parameters (e.g., when you set `numYears` instead of using `scaleFactor`).
+
+
+* ``: whether the parameters for SNB queries are generated. You should only use it with standard scaleFactor (e.g., SF 1). Always disable `PARAM_GENERATION` when using the data generator for non-standard input parameters (e.g., when you set `numYears` instead of using `scaleFactor`).
 
 Example configuration (you might want to save these in the `.bashrc` file):
 
@@ -70,6 +74,14 @@ export HADOOP_CLIENT_OPTS="-Xmx2G" # increase for sizes above SF1
 Finally, open `~/hadoop-3.2.1/etc/hadoop/hadoop-env.sh` and set `JAVA_HOME` to point to your JDK folder.
 
 To make sure the Hadoop job does not run out of memory, increase the heap size (`-Xmx`) to a sufficient value (see the [[Troubleshooting]] page for details).
+
+## Parameter generation
+
+If you'd like to skip parameter generation, add the following line in the Datagen configuration (`params.ini`):
+
+```console
+ldbc.snb.datagen.parametergenerator.parameters:false
+```
 
 ## Generator parameters
 
