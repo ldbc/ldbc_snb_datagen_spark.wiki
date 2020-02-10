@@ -9,10 +9,12 @@ This interface defines three methods:
 * `reset(long seed)`: This method is called everytime Datagen needs to set the data generator into a determined state. This method must set the class implementing the DegreeDistribution interface into a state in such a way that two identical number of calls to the `nextDegree()` method after a call to reset with an identical seed, will produce the exact same sequence of numbers. This is done to guarantee determinism within Datagen.
 * `nextDegree()`: This method is called each time we want to get a new degree for a Person.
 
-In order to tell Datagen to use a particular DegreeDistribution implementation, add the following line in you `params.ini` file:
+In order to tell Datagen to use a particular `DegreeDistribution` implementation, add the following line in you `params.ini` file:
+
 ```
 ldbc.snb.datagen.generator.distribution.degreeDistribution:<full java classpath of the implementation>
 ```
+
 Datagen already includes several different degree distributions with the following subclass relations:
 
 * `ldbc.snb.datagen.generator.distribution.DegreeDistribution`
@@ -60,13 +62,13 @@ This implements the Zipf distribution, which accepts the following parameters:
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
-### MOEZipfDistribution
-This implements the MOEZipf distribution, which accepts the following parameters:
+### MoeZipfDistribution
+This implements the MoeZipf distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
-|`ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the MOEZipf Distribution|
-|`ldbc.snb.datagen.generator.distribution.MOEZipfDistribution.delta` | 1.5 | The value of the parameter delta of the MOEZipf Distribution|
+|`ldbc.snb.datagen.generator.distribution.MoeZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the MoeZipf Distribution|
+|`ldbc.snb.datagen.generator.distribution.MoeZipfDistribution.delta` | 1.5 | The value of the parameter delta of the MoeZipf Distribution|
 
 ## Edge Generation
 
@@ -76,18 +78,17 @@ This interface defines three methods
 * `initialize(Configuration conf)`: This is called once an instance implementing the interface is created at the beginning of the edge generation process. The parameter conf is used to pass custom configuration parameters by means of the `params.ini` file, in the same way it is done for other parameters of Datagen.
 * `generateKnows(ArrayList<Person> persons, int seed, ArrayList<Float> percentages, int step_index)`: This is called once the edge generation process starts, in order to generate the edges for a given block of persons. The first parameter is the array of persons to generate the edges for. The second parameter is a seed used to seed any random number generator used by the implementation. The implementation of must behave identically for two identical seeds, in such a way that two consecutive and identical sequences of operations will produce the same result. The percentages is an array containing the percentage of edges that must be created for each person, out of the maximum number of desired edges. Finally, `step_index` is used to know at which edge generation step we are, and to index the percentages array.
 
-In order to tell Datagen to use a particular KnowsGenerator implementation, add the following line in you `params.ini` file:
+In order to tell Datagen to use a particular `KnowsGenerator` implementation, add the following line in you `params.ini` file:
 
 ```
 ldbc.snb.datagen.generator.knowsGenerator:<full java classpath of the implementation>
 ```
 
 Available knows generator implementations are:
-```
-ldbc.snb.datagen.generator.RandomKnowsGenerator
-ldbc.snb.datagen.generator.DistanceKnowsGenerator
-ldbc.snb.datagen.generator.ClusteringKnowsGenerator
-```
+
+* `ldbc.snb.datagen.generator.RandomKnowsGenerator`
+* `ldbc.snb.datagen.generator.DistanceKnowsGenerator`
+* `ldbc.snb.datagen.generator.ClusteringKnowsGenerator`
 
 The default generator is `ldbc.snb.datagen.generator.DistanceKnowsGenerator`
 
