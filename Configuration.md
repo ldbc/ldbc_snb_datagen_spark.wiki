@@ -26,8 +26,6 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
     # mapred-site.xml
     sed -i "s|<configuration>|<configuration><property><name>mapred.child.java.opts</name><value>-Xmx12G</value></property>|" etc/hadoop/mapred-site.xml
-    sed -i "s|<configuration>|<configuration><property><name>mapreduce.map.log.level</name><value>OFF</value></property>|" etc/hadoop/mapred-site.xml
-    sed -i "s|<configuration>|<configuration><property><name>mapreduce.reduce.log.level</name><value>OFF</value></property>|" etc/hadoop/mapred-site.xml
 
     #optional if you're /tmp is low on space
     #mkdir hadoop-tmp
