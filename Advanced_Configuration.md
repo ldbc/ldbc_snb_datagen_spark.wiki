@@ -13,15 +13,18 @@ In order to tell Datagen to use a particular DegreeDistribution implementation, 
 ```
 ldbc.snb.datagen.generator.distribution.degreeDistribution:<full java classpath of the implementation>
 ```
-Datagen already includes several different degree distributions:
-```
-ldbc.snb.datagen.generator.distribution.AltmannDistribution
-ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution
-ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
-ldbc.snb.datagen.generator.distribution.GeoDistribution
-ldbc.snb.datagen.generator.distribution.ZipfDistribution
-ldbc.snb.datagen.generator.distribution.MOEZipfDistribution
-```
+Datagen already includes several different degree distributions with the following subclass relations:
+
+* `ldbc.snb.datagen.generator.distribution.DegreeDistribution`
+    * `ldbc.snb.datagen.generator.distribution.BucketedDistribution`
+        * `ldbc.snb.datagen.generator.distribution.EmpiricalDistribution`
+        * `ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
+    * `ldbc.snb.datagen.generator.distribution.CumulativeBasedDegreeDistribution`
+        * `ldbc.snb.datagen.generator.distribution.AltmannDistribution`
+        * `ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution`
+    * `ldbc.snb.datagen.generator.distribution.GeoDistribution`
+    * `ldbc.snb.datagen.generator.distribution.MoeZipfDistribution`
+    * `ldbc.snb.datagen.generator.distribution.ZipfDistribution`
 
 The default distribution generator is `ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
 ### FacebookDegreeDistribution
