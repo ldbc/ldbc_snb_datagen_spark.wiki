@@ -36,11 +36,18 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     sbin/start-dfs.sh
     cd ..
 
-    # reduce clutter in the Hadoop output (n.b. setting log levels in mapred-conf.xml does not yield the expected result)
-    export HADOOP_LOGLEVEL=ERROR
+1. Fine-tune the logger. We found that setting log levels in `mapred-conf.xml` does not yield the expected result but there are two ways that work.
+
+    * Use an environment variable:
+
+    ```console
+    # reduce clutter in the Hadoop output
+    export HADOOP_LOGLEVEL=WARN
     ```
 
-TODO: the above version does not use YARN and does not parallelize well. Fix it.
+    * Overwrite the `$HADOOP_HOME/etc/hadoop/log4j.properties` file with the  `src/main/resources/log4j.properties` file.
+
+**TODO:** the above version does not use YARN and does not parallelize well. Fix it.
 
 1. Set the number of threads. For example, to get 8 threads, run:
 
