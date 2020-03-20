@@ -72,3 +72,52 @@ Caused by: java.io.IOException: No space left on device
   <value>/path/to/dir</value>
 </property>
 ```
+
+### 
+
+```console
+Exception in thread "main" java.lang.IllegalStateException: HadoopPersonGenerator failed 
+```
+
+The root cause (along with the suggested solution can be found in `$HADOOP_HOME/logs/hadoop-ubuntu-resourcemanager-*.log`:
+
+```console
+Container exited with a non-zero exit code 1. Error file: prelaunch.err.
+Last 4096 bytes of prelaunch.err :
+Last 4096 bytes of stderr :
+Error: Could not find or load main class org.apache.hadoop.mapreduce.v2.app.MRAppMaster
+
+Please check whether your etc/hadoop/mapred-site.xml contains the below configuration:
+<property>
+  <name>yarn.app.mapreduce.am.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.map.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+<property>
+  <name>mapreduce.reduce.env</name>
+  <value>HADOOP_MAPRED_HOME=${full path of your hadoop distribution directory}</value>
+</property>
+
+For more detailed output, check the application tracking page: http://localhost:8088/cluster/app/application_1584712919598_0016 Then click on links to logs of each attempt.
+. Failing the application.      APPID=application_1584712919598_0016
+```
+
+For example, if your `$HADOOP_HOME` value is `/home/ubuntu/hadoop`, use:
+
+```xml
+<property>
+  <name>yarn.app.mapreduce.am.env</name>
+  <value>HADOOP_MAPRED_HOME=/home/ubuntu/hadoop</value>
+</property>
+<property>
+  <name>mapreduce.map.env</name>
+  <value>HADOOP_MAPRED_HOME=/home/ubuntu/hadoop</value>
+</property>
+<property>
+  <name>mapreduce.reduce.env</name>
+  <value>HADOOP_MAPRED_HOME=/home/ubuntu/hadoop</value>
+</property>
+```
