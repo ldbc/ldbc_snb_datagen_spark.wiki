@@ -33,9 +33,8 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     #sed -i "s|<configuration>|<configuration><property><name>hadoop.tmp.dir</name><value>`pwd`/hadoop-tmp</value></property>|" etc/hadoop/core-site.xml
     echo "export JAVA_HOME=$JAVA_HOME" >> etc/hadoop/hadoop-env.sh
     sbin/stop-dfs.sh
-    echo 'Y' | bin/hdfs namenode -format
+    echo 'Y' | bin/hdfs namenode -format; echo # format finished without a newline
     sbin/start-dfs.sh
-    cd ..
     ```
 
 1. Fine-tune the logger. We found that setting log levels in `mapred-conf.xml` does not yield the expected result but there are two ways that work.
