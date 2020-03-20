@@ -79,7 +79,7 @@ Caused by: java.io.IOException: No space left on device
 Exception in thread "main" java.lang.IllegalStateException: HadoopPersonGenerator failed 
 ```
 
-The root cause (along with the suggested solution can be found in `$HADOOP_HOME/logs/hadoop-ubuntu-resourcemanager-*.log`:
+The root cause (along with the suggested solution can be found in `$HADOOP_HOME/logs/hadoop-*-resourcemanager-*.log`:
 
 ```console
 Container exited with a non-zero exit code 1. Error file: prelaunch.err.
