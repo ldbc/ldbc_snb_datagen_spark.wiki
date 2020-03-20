@@ -72,31 +72,3 @@ Caused by: java.io.IOException: No space left on device
   <value>/path/to/dir</value>
 </property>
 ```
-
-### Generic Exception
-
-This exception occurs when there is not enough memory available:
-
-```console
-null
-java.lang.Exception
-	at ldbc.snb.datagen.hadoop.HadoopUpdateStreamSorterAndSerializer.run(HadoopUpdateStreamSorterAndSerializer.java:131)
-	at ldbc.snb.datagen.generator.LDBCDatagen.runGenerateJob(LDBCDatagen.java:198)
-	at ldbc.snb.datagen.generator.LDBCDatagen.main(LDBCDatagen.java:340)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
-	at org.apache.hadoop.util.RunJar.run(RunJar.java:221)
-	at org.apache.hadoop.util.RunJar.main(RunJar.java:136)
-Exception in thread "main" java.lang.Exception
-	at ldbc.snb.datagen.hadoop.HadoopUpdateStreamSorterAndSerializer.run(HadoopUpdateStreamSorterAndSerializer.java:131)
-	at ldbc.snb.datagen.generator.LDBCDatagen.runGenerateJob(LDBCDatagen.java:198)
-	at ldbc.snb.datagen.generator.LDBCDatagen.main(LDBCDatagen.java:340)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
-	at org.apache.hadoop.util.RunJar.run(RunJar.java:221)
-	at org.apache.hadoop.util.RunJar.main(RunJar.java:136)
-```
