@@ -2,7 +2,7 @@
 
 Datagen supports tuning some parts of the data generation process. This allows the user to change the way the degree distribution of the Person friendship subgraph is generated, the way the edges between the Persons are created and how data is serialized.
 
-## Knows Degree Distribution
+### Knows Degree Distribution
 
 Datagen defines an interface to implement custom ways to generate friendship degree distributions for Persons. This interface can be found in the following file: `ldbc.snb.datagen.generator.distribution.DegreeDistribution`
 
@@ -31,10 +31,10 @@ Datagen already includes several different degree distributions with the followi
     * `ldbc.snb.datagen.generator.distribution.ZipfDistribution`
 
 The default distribution generator is `ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
-### FacebookDegreeDistribution
+#### FacebookDegreeDistribution
 This implements a degree distribution that tries to model that observed in Facebook.
 
-### AltmannDistribution
+#### AltmannDistribution
 This implements the Altmann Distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
@@ -42,7 +42,7 @@ This implements the Altmann Distribution, which accepts the following parameters
 |`ldbc.snb.datagen.generator.distribution.AltmannDistribution.alpha` | 0.4577 | The value of the parameter alpha of the Altmann Distribution|
 |`ldbc.snb.datagen.generator.distribution.AltmannDistribution.beta` | 0.0162 | The value of the parameter beta of the Altmann Distribution |
 
-### DiscreteWeibullDistribution
+#### DiscreteWeibullDistribution
 This implements the Discrete Weibull distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
@@ -50,21 +50,21 @@ This implements the Discrete Weibull distribution, which accepts the following p
 |`ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.alpha` | 0.8505 | The value of the parameter beta of the Discrete Weibull Distribution|
 |`ldbc.snb.datagen.generator.distribution.DiscreteWeibullDistribution.p` | 0.0205 | The value of the parameter p of the Discrete Weibull Distribution |
 
-### GeoDistribution
+#### GeoDistribution
 This implements the Geometric distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.distribution.GeoDistribution.alpha` | 0.12 | The value of the parameter alpha of the Geometric Distribution|
 
-### ZipfDistribution
+#### ZipfDistribution
 This implements the Zipf distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.distribution.ZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the Zipf Distribution|
 
-### MoeZipfDistribution
+#### MoeZipfDistribution
 This implements the MoeZipf distribution, which accepts the following parameters:
 
 | Option      | Default | Description |
@@ -72,7 +72,7 @@ This implements the MoeZipf distribution, which accepts the following parameters
 |`ldbc.snb.datagen.generator.distribution.MoeZipfDistribution.alpha` | 1.7 | The value of the parameter alpha of the MoeZipf Distribution|
 |`ldbc.snb.datagen.generator.distribution.MoeZipfDistribution.delta` | 1.5 | The value of the parameter delta of the MoeZipf Distribution|
 
-## Edge Generation
+### Edge Generation
 
 Similar to friendship degree distribution, Datagen defines an interface that can be implemented to change the way the knows edges are connected: `ldbc.snb.datagen.generator.KnowsGenerator`
 
@@ -94,20 +94,20 @@ Available knows generator implementations are:
 
 The default generator is `ldbc.snb.datagen.generator.DistanceKnowsGenerator`
 
-### RandomKnowsGenerator
+#### RandomKnowsGenerator
 This generator creates edges between the Persons in the block totally randomly, trying to respect their set degrees, using the configuration model graph generator.
 
-### DistanceKnowsGenerator
+#### DistanceKnowsGenerator
 This is the original LDBC Datagen edge generator process. This creates edges between persons in the block, with a probability based on their distance in the block
 
-### ClusteringKnowsGenerator
+#### ClusteringKnowsGenerator
 This creates edges with the goal of obtaining a target clustering coefficient, based on having a community structure. This generator accepts the following parameter
 
 | Option      | Default | Description |
 | ----------- |:-------:| :---------- |
 |`ldbc.snb.datagen.generator.ClusteringKnowsGenerator.clusteringCoefficient` | 0.1 | The value of desired clustering coefficient|
 
-## Date and DateTime formatting
+### Date and DateTime formatting
 You can customize the way Dates and DateTimes are formatted in Datagen. By implementing the [`DateFormatter` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/master/src/main/java/ldbc/snb/datagen/serializer/formatter/DateFormatter.java), you can control the actual format of the timestamps. In your `params.ini` file, you can set the following option pointing to your implemented plugin as in the following example:
 
 ```
@@ -124,7 +124,7 @@ For the `StringFormatter`, the actual string format can be customized using the 
 ldbc.snb.datagen.serializer.formatter.StringDateFormatter.dateTimeFormat:"yyyy-MM-dd HH:mm:ss.SSS"
 ```
 
-## Custom weight computation
+### Custom weight computation
 The computation of the weights on the edges of the person-knows-person subgraphs can be customized by means of an implementation of the [`Person.PersonSimilarity` interface](https://github.com/ldbc/ldbc_snb_datagen/blob/bbfbe67829cdf8cd27b7379805b808f9b7af1e7b/src/main/java/ldbc/snb/datagen/objects/Person.java#L75). You can specify your actual implementation in your `params.ini` file, like in the following example:
 
 ```
