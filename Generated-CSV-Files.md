@@ -1,3 +1,5 @@
+# Generated CSV files
+
 This serializer creates the csv files for both entities, properties and relations.
 
 ### Node files

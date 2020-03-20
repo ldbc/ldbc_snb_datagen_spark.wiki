@@ -1,4 +1,5 @@
 ## Setup Hadoop
+
 The LDBC data generator uses [Apache Hadoop 3.2.1](http://archive.apache.org/dist/hadoop/core/hadoop-3.2.1/hadoop-3.2.1.tar.gz).
 
 To install Hadoop, untar `hadoop-3.2.1.tar.gz` to your home folder `~` (we will use the home for this example, but you can choose the folder that best fits your needs):
@@ -16,7 +17,7 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
 
 1. Make sure `ssh localhost` works, by following [these instructions](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html#Setup_passphraseless_ssh).
 
-1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run this instructions:
+1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run these instructions:
 
     ```bash
     cd hadoop-3.2.1
@@ -35,6 +36,7 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
     echo 'Y' | bin/hdfs namenode -format
     sbin/start-dfs.sh
     cd ..
+    ```
 
 1. Fine-tune the logger. We found that setting log levels in `mapred-conf.xml` does not yield the expected result but there are two ways that work.
 

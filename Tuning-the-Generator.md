@@ -1,3 +1,5 @@
+## Tuning the Generator
+
 Datagen supports tuning some parts of the data generation process. This allows the user to change the way the degree distribution of the Person friendship subgraph is generated, the way the edges between the Persons are created and how data is serialized.
 
 ## Knows Degree Distribution

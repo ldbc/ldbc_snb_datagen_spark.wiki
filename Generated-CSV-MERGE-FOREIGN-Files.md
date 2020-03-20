@@ -1,3 +1,5 @@
+## Generated CsvMergeForeign files
+
 This serializer merges foreign keys of those relations with a cardinality of one, into the same file of the entity.
 
 ### Node files

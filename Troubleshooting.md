@@ -1,3 +1,5 @@
+## Troubleshooting
+
 The goal of this page is to present frequent issues when executing the generator and their workarounds.
 
 ### `java.lang.Throwable` child error

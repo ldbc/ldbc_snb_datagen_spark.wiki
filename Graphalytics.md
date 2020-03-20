@@ -1,3 +1,5 @@
+## Graphalytics
+
 ### Changes
 
 The following table contains the DATAGEN releases and their changes related to Graphalytics.
