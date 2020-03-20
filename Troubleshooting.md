@@ -121,3 +121,5 @@ For example, if your `$HADOOP_HOME` value is `/home/ubuntu/hadoop`, use:
   <value>HADOOP_MAPRED_HOME=/home/ubuntu/hadoop</value>
 </property>
 ```
+
+Restarting Hadoop is *not required*.
