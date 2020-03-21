@@ -134,11 +134,34 @@ Error message:
 mkdir: Call From localhost/127.0.0.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
 ```
 
-This can be caused by the lack of formatting HDFS. Make sure you have formatted HDFS.
+This can be caused by (1) an incorrectly set `$HADOOP_HOME` and/or (2) the lack of formatting HDFS. Make sure you have formatted HDFS.
+
+### Main class loading error when formatting
+
+Formatting fails with the following error:
+
+```console
+Error: Could not find or load main class `org.apache.hadoop.hdfs.server.namenode.NameNode`
+```
+
+Based on our [Stack Overflow](https://stackoverflow.com/a/60066689/3580502) answer:
+
+> One cause behind this problem might be a user-defined `HDFS_DIR` environment variable. This is picked up by scripts such as the following lines in `libexec/hadoop-functions.sh`:
+>
+>     HDFS_DIR=${HDFS_DIR:-"share/hadoop/hdfs"}
+>     ...
+>     if [[ -z "${HADOOP_HDFS_HOME}" ]] &&
+>        [[ -d "${HADOOP_HOME}/${HDFS_DIR}" ]]; then
+>       export HADOOP_HDFS_HOME="${HADOOP_HOME}"
+>     fi
+>
+> The solution is to avoid defining an environment variable `HDFS_DIR`.
+>
+> The recommendations in the comments of question are correct – use the `hadoop classpath` command to identify whether `hadoop-hdfs-*.jar` files are present in the classpath or not. They were missing in my case.
 
 ### Namenode formatting requires user input
 
-The `bin/hdfs namenode -format` command prompts the user to type <kbd>Y</kdb> to continue.
+The `bin/hdfs namenode -format` command prompts the user to type <kbd>Y</kbd> to continue.
 
 ```console
 Re-format filesystem in Storage Directory root=...; location= null ? (Y or N)
@@ -155,3 +178,15 @@ Or even better, use `bin/hadoop` instead of `bin/hdfs`:
 ```bash
 $ bin/hadoop namenode -format
 ```
+
+### Problem: Person generation hangs
+
+* The logs have the following exception:
+
+   ```console
+   Caused by: java.lang.ClassNotFoundException: javax.activation.DataSource
+   ```
+
+   Cause: you're using Java 11+ instead of Java 8 (loosely related [Stack Overflow](https://stackoverflow.com/questions/52921879/migration-to-jdk-11-has-error-occure-java-lang-noclassdeffounderror-javax-acti) question). Use JDK 8.
+
+* 
