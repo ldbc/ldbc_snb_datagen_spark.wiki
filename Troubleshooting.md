@@ -189,4 +189,21 @@ $ bin/hadoop namenode -format
 
    Cause: you're using Java 11+ instead of Java 8 (loosely related [Stack Overflow](https://stackoverflow.com/questions/52921879/migration-to-jdk-11-has-error-occure-java-lang-noclassdeffounderror-javax-acti) question). Use JDK 8.
 
-* 
+* The logs have the following error:
+
+   ```console
+   ERROR org.apache.hadoop.yarn.server.nodemanager.LocalDirsHandlerService: Most of the disks failed. 1/1 local-dirs usable space is below configured utilization percentage/no more usable space [ /tmp/nm-local-dir : used space above threshold of 90.0% ] ; 1/1 log-dirs usable space is below configured utilization percentage/no more usable space [ /home/szarnyasg/hadoop-yarn/logs/userlogs : used space above threshold of 90.0% ]
+   ```
+
+   The log message is pretty clear: the location of the Hadoop temp directory has too little free space.
+
+   Solution: in `core-site.xml`, set `hadoop.tmp.dir` to a location with ample space.
+
+
+### 127.0.1.1 errors
+
+A typical problem on Ubuntu ([Stack](https://stackoverflow.com/questions/28661285/hadoop-cluster-setup-java-net-connectexception-connection-refused) [Overflow](https://apple.stackexchange.com/questions/153589/trying-to-get-hadoop-to-work-connection-refused-in-hadoop-and-in-telnet)) is that your local hostname gets resolved incorrectly. To amend this, edit your `/etc/hosts` file so that:
+
+* there should not be a `127.0.1.1 <hostname>` entry
+* there should be a `127.0.0.1 localhost <hostname>` entry.
+
