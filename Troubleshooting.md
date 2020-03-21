@@ -159,7 +159,7 @@ Based on our [Stack Overflow](https://stackoverflow.com/a/60066689/3580502) answ
 >
 > The recommendations in the comments of question are correct – use the `hadoop classpath` command to identify whether `hadoop-hdfs-*.jar` files are present in the classpath or not. They were missing in my case.
 
-### Namenode formatting requires user input
+### NameNode formatting requires user input
 
 The `bin/hdfs namenode -format` command prompts the user to type <kbd>Y</kbd> to continue.
 
