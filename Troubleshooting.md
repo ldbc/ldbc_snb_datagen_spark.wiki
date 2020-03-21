@@ -69,7 +69,7 @@ Caused by: java.io.IOException: No space left on device
 ```xml
 <property>
   <name>hadoop.tmp.dir</name>
-  <value>/path/to/dir</value
+  <value>/path/to/dir</value>
 </property>
 ```
 
