@@ -222,3 +222,20 @@ Error: java.lang.RuntimeException: java.io.FileNotFoundException: File does not 
 ```
 
 :warning: No idea what's causing this so far.
+
+### Additional settings
+
+You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on job counters (`mapreduce.job.counters.limitmapreduce.job.counters.limit`) but they might as well cause problems. I don't have anything conclusive yet (Gabor).
+
+```console
+<property>
+  <name>mapreduce.task.timeout</name>
+  <value>600000000</value>
+</property>
+
+
+<property>
+  <name>mapreduce.job.counters.limit</name>
+  <value>20000</value>
+</property>
+```
