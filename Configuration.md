@@ -17,38 +17,190 @@ If you need a pseudo-distributed setup (which allows using multiple threads) and
 
 1. Make sure `ssh localhost` works, by following [these instructions](https://hadoop.apache.org/docs/r3.2.1/hadoop-project-dist/hadoop-common/SingleCluster.html#Setup_passphraseless_ssh).
 
-1. Make sure `$JAVA_HOME` is set in your shell as we're about to pass it to Hadoop's environment variables along with other configurations. Run these instructions:
+1. Make sure the environment variables are correctly set.
 
     ```bash
-    cd hadoop-3.2.1
-    # core-site.xml
-    sed -i "s|<configuration>|<configuration><property><name>fs.defaultFS</name><value>hdfs://localhost:9000</value></property>|" etc/hadoop/core-site.xml
-    # hdfs-site.xml
-    sed -i "s|<configuration>|<configuration><property><name>dfs.replication</name><value>1</value></property>|" etc/hadoop/hdfs-site.xml
-    # mapred-site.xml
-    sed -i "s|<configuration>|<configuration><property><name>mapred.child.java.opts</name><value>-Xmx12G</value></property>|" etc/hadoop/mapred-site.xml
-
-    #optional if you're /tmp is low on space
-    #mkdir hadoop-tmp
-    #sed -i "s|<configuration>|<configuration><property><name>hadoop.tmp.dir</name><value>`pwd`/hadoop-tmp</value></property>|" etc/hadoop/core-site.xml
-    echo "export JAVA_HOME=$JAVA_HOME" >> etc/hadoop/hadoop-env.sh
-    sbin/stop-dfs.sh
-    echo 'Y' | bin/hdfs namenode -format; echo # format finished without a newline
-    sbin/start-dfs.sh
+    export HADOOP_HOME=/your/hadoop/path
+    export JAVA_HOME=/your/jdk/home
     ```
+
+1. Set the Hadoop XML configuration files in `$HADOOP_HOME`. Make sure you set directories such as `{/your/hadoop/home}` and `{/your/hadoop/data/dir}` correctly.
+
+    * `core-site.xml`
+
+        ```xml
+        <?xml version="1.0"?>
+        <configuration>
+          <property>
+            <name>fs.defaultFS</name>
+            <value>hdfs://localhost:9000/</value>
+          </property>
+          <property>
+            <name>hadoop.tmp.dir</name>
+            <value>/tmp</value>
+          </property>
+        </configuration>
+        ```
+
+    * `hdfs-site.xml`
+
+        ```xml
+        <configuration>
+          <property>
+            <name>dfs.replication</name>
+            <value>1</value>
+          </property>
+          <property>
+            <name>dfs.name.dir</name>
+            <value>file:///{your/hadoop/data/dir}/hdfs/namenode</value>
+          </property>
+          <property>
+            <name>dfs.data.dir</name>
+            <value>file:///{your/hadoop/data/dir}/hdfs/datanode</value>
+          </property>
+        </configuration>
+        ```
+    
+    * `mapred-site.xml`
+
+        ```xml
+        <?xml version="1.0"?>
+        <configuration>
+          <property>
+            <name>mapreduce.framework.name</name>
+            <value>yarn</value>
+          </property>
+          <property>
+            <name>mapreduce.jobtracker.address</name>
+            <value>yarn</value>
+          </property>
+
+          <property>
+            <name>yarn.app.mapreduce.am.env</name>
+            <value>HADOOP_MAPRED_HOME={/your/hadoop/home}</value>
+          </property>
+          <property>
+            <name>mapreduce.map.env</name>
+            <value>HADOOP_MAPRED_HOME={/your/hadoop/home}</value>
+          </property>
+          <property>
+            <name>mapreduce.reduce.env</name>
+            <value>HADOOP_MAPRED_HOME={/your/hadoop/home}</value>
+          </property>
+
+          <property>
+            <name>mapreduce.job.running.map.limit</name>
+            <value>8</value>
+          </property>
+          <property>
+            <name>mapreduce.job.running.reduce.limit</name>
+            <value>8</value>
+          </property>
+          <property>
+            <name>mapreduce.tasktracker.map.tasks.maximum</name>
+            <value>2</value>
+          </property>
+          <property>
+            <name>mapreduce.tasktracker.reduce.tasks.maximum</name>
+            <value>2</value>
+          </property>
+
+          <!-- these settings may or may not be useful -->
+          <!--
+          <property>
+            <name>mapreduce.task.timeout</name>
+            <value>600000000</value>
+          </property>
+          -->
+          <!--
+          <property>
+            <name>mapreduce.job.counters.limit</name>
+            <value>20000</value>
+            <description>Limit on the number of counters allowed per job. The default value is 200.</description>
+          </property>
+          -->
+        </configuration>
+        ```
+
+    * `yarn-site.xml`
+
+        ```xml
+        <?xml version="1.0"?>
+        <configuration>
+          <property>
+            <name>yarn.nodemanager.aux-services</name>
+            <value>mapreduce_shuffle</value>
+          </property>
+          <property>
+            <name>yarn.nodemanager.aux-services.mapreduce_shuffle.class</name>
+            <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+          </property>
+
+          <!-- for 20GBs of RAM -->
+          <property>
+            <name>yarn.nodemanager.resource.memory-mb</name>
+            <value>20000</value>
+          </property>
+          <property>
+            <name>yarn.scheduler.minimum-allocation-mb</name>
+            <value>512</value>
+          </property>
+          <property>
+            <name>yarn.scheduler.maximum-allocation-mb</name>
+            <value>4096</value>
+          </property>
+
+          <property>
+            <name>yarn.resourcemanager.hostname</name>
+            <value>localhost</value>
+          </property>
+          <property>
+            <name>yarn.nodemanager.local-dirs</name>
+            <value>{/your/hadoop/data/dir/}yarn/nodemanager/data</value>
+          </property>
+          <property>
+            <name>yarn.nodemanager.log-dirs</name>
+            <value>{/your/hadoop/data/dir/}yarn/nodemanager/log</value>
+          </property>
+        </configuration>
+        ```
+
+1. Initialize Hadoop with the following commands. In case you get any errors, visit the [[Troubleshooting]] page.
+
+    ```bash
+    export MY_HADOOP_DATA_DIR=/your/hadoop/data/dir
+
+    alias hrestart="cd $HADOOP_HOME && \
+        echo '>> Stop YARN'     && sbin/stop-yarn.sh && \
+        echo '>> Stop HDFS'     && sbin/stop-dfs.sh && \
+        echo '>> Cleanup'       && rm -rf $HADOOP_HOME/logs/* && rm -rf /tmp/hadoop-* && rm -rf ~/hadoopdata && rm -rf $MY_HADOOP_DATA_DIR && \
+        echo '>> Init dirs'     && mkdir -p $MY_HADOOP_DATA_DIR/hdfs/{namenode,datanode} $MY_HADOOP_DATA_DIR/yarn/nodemanager/{data,log} && \
+        echo '>> Format HDFS'   && bin/hadoop namenode -format \
+        echo '>> Start HDFS'    && sbin/start-dfs.sh && \
+        echo '>> Init HDFS'     && bin/hdfs dfs -mkdir -p /user/$USER/ && \
+        echo '>> Start YARN'    && sbin/start-yarn.sh && \
+        echo '>> Initialized'   && \
+        echo 'hrestart succesful'"
+
+    alias htest="cd $HADOOP_HOME && \
+        bin/hdfs dfs -mkdir -p /user/$USER && \
+        bin/hdfs dfs -mkdir input && \
+        bin/hdfs dfs -put etc/hadoop/*.xml input &&
+        echo 'htest successful'"
+    ```
+
+1. Restart & test Hadoop with `hrestart && htest`.
 
 1. Fine-tune the logger. We found that setting log levels in `mapred-conf.xml` does not yield the expected result but there are two ways that work.
 
     * Use an environment variable:
 
-    ```console
+    ```bash
     # reduce clutter in the Hadoop output
     export HADOOP_LOGLEVEL=WARN
     ```
 
     * Overwrite the `$HADOOP_HOME/etc/hadoop/log4j.properties` file with the  `src/main/resources/log4j.properties` file.
-
-**TODO:** the above version does not use YARN and does not parallelize well. Fix it.
 
 1. Set the number of threads. For example, to get 8 threads, run:
 
