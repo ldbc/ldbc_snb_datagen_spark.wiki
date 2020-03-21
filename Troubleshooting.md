@@ -73,7 +73,7 @@ Caused by: java.io.IOException: No space left on device
 </property>
 ```
 
-### 
+### Job in Hadoop 3 fails due to missing v2 class
 
 ```console
 Exception in thread "main" java.lang.IllegalStateException: HadoopPersonGenerator failed 
