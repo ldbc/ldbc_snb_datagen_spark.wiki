@@ -210,3 +210,15 @@ A typical problem on Ubuntu ([Stack](https://stackoverflow.com/questions/2866128
 ### `java.io.IOException: Filesystem closed` exception
 
 :warning: No idea what's causing this so far.
+
+### `File does not exist` errors
+
+Error message:
+
+```console
+Error: java.lang.RuntimeException: java.io.FileNotFoundException: File does not exist: /user/ubuntu/hadoop/m0activityFactors.txt (inode 16841) [Lease.  Holder: DFSClient_attempt_1584810038683_0015_r_000000_2_-1750671586_1, pending creates: 1]
+        at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.checkLease(FSNamesystem.java:2898)
+...
+```
+
+:warning: No idea what's causing this so far.
