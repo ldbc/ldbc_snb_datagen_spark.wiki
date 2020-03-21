@@ -11,7 +11,7 @@ This error arises especially when generating large datasets. Hadoop internally c
 
 ### `java.lang.OutOfMemoryError`
 
-This error can be cause for both the reasons explained for the error above, but also for not setting the java options correctly. To increase the amount of memory Java can allocate for each child, go to the `mapred-site.xml` file, which can be found into the `conf` folder of Hadoop, and set the following option to a larger value:
+This error can be cause for both the reasons explained for the error above, but also for not setting the java options correctly. To increase the amount of memory Java can allocate for each child, go to the `mapred-site.xml` file, which can be found in the `etc/hadoop` folder of Hadoop, and set the following option to a larger value:
 
 ```xml
 <property>
@@ -69,7 +69,7 @@ Caused by: java.io.IOException: No space left on device
 ```xml
 <property>
   <name>hadoop.tmp.dir</name>
-  <value>/path/to/dir</value>
+  <value>/path/to/dir</value
 </property>
 ```
 
@@ -197,7 +197,7 @@ $ bin/hadoop namenode -format
 
    The log message is pretty clear: the location of the Hadoop temp directory has too little free space.
 
-   Solution: in `core-site.xml`, set `hadoop.tmp.dir` to a location with ample space.
+   Solution: in `core-site.xml`, set `hadoop.tmp.dir` to a location with ample space (see also [`java.io.IOException: No space left on device`](https://github.com/ldbc/ldbc_snb_datagen/wiki/Troubleshooting#javaioioexception-no-space-left-on-device)).
 
 
 ### 127.0.1.1 errors
@@ -207,3 +207,6 @@ A typical problem on Ubuntu ([Stack](https://stackoverflow.com/questions/2866128
 * there should not be a `127.0.1.1 <hostname>` entry
 * there should be a `127.0.0.1 localhost <hostname>` entry.
 
+### `java.io.IOException: Filesystem closed` exception
+
+:warning: No idea what's causing this so far.
