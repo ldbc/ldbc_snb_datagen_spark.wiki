@@ -141,7 +141,7 @@ This can be caused by (1) an incorrectly set `$HADOOP_HOME` and/or (2) the lack 
 Formatting fails with the following error:
 
 ```console
-Error: Could not find or load main class `org.apache.hadoop.hdfs.server.namenode.NameNode`
+Error: Could not find or load main class org.apache.hadoop.hdfs.server.namenode.NameNode
 ```
 
 Based on our [Stack Overflow](https://stackoverflow.com/a/60066689/3580502) answer:
