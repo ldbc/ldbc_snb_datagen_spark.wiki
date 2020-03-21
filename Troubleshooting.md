@@ -170,7 +170,7 @@ Re-format filesystem in Storage Directory root=...; location= null ? (Y or N)
 You can pipe a `Y` character as follows:
 
 ```bash
-echo 'Y' | bin/hdfs namenode -format
+$ echo 'Y' | bin/hdfs namenode -format
 ```
 
 Or even better, use `bin/hadoop` instead of `bin/hdfs`:
