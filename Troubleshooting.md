@@ -211,7 +211,7 @@ A typical problem on Ubuntu ([Stack](https://stackoverflow.com/questions/2866128
 
 :warning: No idea what's causing this so far.
 
-### `File does not exist` errors
+### `java.io.FileNotFoundException: File does not exist` error
 
 Error message:
 
