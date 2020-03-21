@@ -227,7 +227,7 @@ Error: java.lang.RuntimeException: java.io.FileNotFoundException: File does not 
 
 You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on job counters (`mapreduce.job.counters.limitmapreduce.job.counters.limit`) but they might as well cause problems. I don't have anything conclusive yet (Gabor).
 
-```console
+```xml
 <property>
   <name>mapreduce.task.timeout</name>
   <value>600000000</value>
