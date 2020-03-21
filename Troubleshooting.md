@@ -75,11 +75,13 @@ Caused by: java.io.IOException: No space left on device
 
 ### Job in Hadoop 3 fails due to missing v2 class
 
+Error message:
+
 ```console
 Exception in thread "main" java.lang.IllegalStateException: HadoopPersonGenerator failed 
 ```
 
-The root cause (along with the suggested solution can be found in `$HADOOP_HOME/logs/hadoop-*-resourcemanager-*.log`:
+The root cause (along with the suggested solution) can be found in `$HADOOP_HOME/logs/hadoop-*-resourcemanager-*.log`:
 
 ```console
 Container exited with a non-zero exit code 1. Error file: prelaunch.err.
@@ -123,3 +125,33 @@ For example, if your `$HADOOP_HOME` value is `/home/ubuntu/hadoop`, use:
 ```
 
 Restarting Hadoop is *not required*.
+
+### Connection refused
+
+Error message:
+
+```console
+mkdir: Call From localhost/127.0.0.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
+```
+
+This can be caused by the lack of formatting HDFS. Make sure you have formatted HDFS.
+
+### Namenode formatting requires user input
+
+The `bin/hdfs namenode -format` command prompts the user to type <kbd>Y</kdb> to continue.
+
+```console
+Re-format filesystem in Storage Directory root=...; location= null ? (Y or N)
+```
+
+You can pipe a `Y` character as follows:
+
+```bash
+echo 'Y' | bin/hdfs namenode -format
+```
+
+Or even better, use `bin/hadoop` instead of `bin/hdfs`:
+
+```bash
+$ bin/hadoop namenode -format
+```
