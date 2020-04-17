@@ -1,5 +1,7 @@
 ## User-facing Parameters
 
+TODO: remove prefixes
+
 Users of the LDBC data generator specify configuration by means of the `params.ini` file. 
 
 The `params.ini` file contains the following options:
@@ -15,9 +17,10 @@ The `params.ini` file contains the following options:
   + default: `CsvBasic`
   + options: `CsvBasic` `CsvMergeForeign` `CsvComposite` `CsvCompositeMergeForeign`
   + description: This determines the serialization format of the data
+* `ldbc.snb.datagen.generator.numThreads`
+  + default: `1`
+  + description: This determines the number of threads Hadoop using TODO: different now using Spark maybe?
 
-ldbc.snb.datagen.generator.numThreads:1
-ldbc.snb.datagen.serializer.outputDir:./test_data/
 
 TODO: determine whether these should be internal or user facing 
 ldbc.snb.datagen.generator.distribution.degreeDistribution:ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
@@ -45,16 +48,36 @@ ldbc.snb.datagen.serializer.hadoopDir:./hadoop
 
 ## Internal Parameters
 
-These should be set by the scale factor 
-ldbc.snb.datagen.generator.numPersons:10000
-ldbc.snb.datagen.generator.startYear:2010
-ldbc.snb.datagen.generator.numYears:3
+These should are determined by the `ldbc.snb.datagen.generator.scaleFactor` 
+* `ldbc.snb.datagen.generator.numPersons`
+  + default: `10000`
+  + description: the number of persons to generate 
+* `ldbc.snb.datagen.generator.startYear`
+  + default: `2010`
+  + description: the start year of the simulation
+* `ldbc.snb.datagen.generator.numYears`
+  + default: `3`
+  + description: the number of years to simulate
 
-ldbc.snb.datagen.generator.deltaTime:10000
-ldbc.snb.datagen.serializer.endlineSeparator:false
-ldbc.snb.datagen.serializer.dateFormatter:ldbc.snb.datagen.util.formatter.StringDateFormatter
-ldbc.snb.datagen.util.formatter.StringDateFormatter.dateTimeFormat:yyyy-MM-dd'T'HH:mm:ss.SSS+00:00
-ldbc.snb.datagen.util.formatter.StringDateFormatter.dateFormat:yyyy-MM-dd
-ldbc.snb.datagen.parametergenerator.python:python
-ldbc.snb.datagen.parametergenerator.parameters:true
+* `ldbc.snb.datagen.serializer.outputDir`
+  + default:./social_network/
+
+* `ldbc.snb.datagen.generator.deltaTime`
++ default: `10000` 
++ description: the minimum time between two operations
++ TODO: needs change to delta in code
+
+TODO: document these
+* `ldbc.snb.datagen.serializer.endlineSeparator`
+  + default: `false`
+* `ldbc.snb.datagen.serializer.dateFormatter`
+  + default: `ldbc.snb.datagen.util.formatter.StringDateFormatter`
+* `ldbc.snb.datagen.util.formatter.StringDateFormatter.dateTimeFormat`
+  + default: `yyyy-MM-dd'T'HH:mm:ss.SSS+00:00`
+* `ldbc.snb.datagen.util.formatter.StringDateFormatter.dateFormat`
+  + `yyyy-MM-dd`
+* `ldbc.snb.datagen.parametergenerator.python`
+  + `python`
+* ldbc.snb.datagen.parametergenerator.parameters
+  + `true`
 
