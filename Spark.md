@@ -21,30 +21,26 @@ The `params.ini` file contains the following options:
   + default: `1`
   + description: This determines the number of threads Hadoop using TODO: different now using Spark maybe?
 
-
-TODO: determine whether these should be internal or user facing 
-ldbc.snb.datagen.generator.distribution.degreeDistribution:ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
-ldbc.snb.datagen.generator.knowsGenerator:ldbc.snb.datagen.generator.generators.knowsgenerators.DistanceKnowsGenerator
-ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.entities.dynamic.person.similarity.GeoDistanceSimilarity
-ldbc.snb.datagen.serializer.compressed:false
-ldbc.snb.datagen.serializer.socialNetworkDir:./social_network
-ldbc.snb.datagen.serializer.hadoopDir:./hadoop
-
-`interactive` mode only parameters
-* `ldbc.snb.datagen.mode.bi.batches`
-  + default: `1`
-  + options: TODO: determine whether batches should be specified in size e.g. `5` or by time granularity e.g. `month`
-  + description: This determines the number and size of batches in the BI workload
+`interactive` mode only parameters:
 * `ldbc.snb.datagen.serializer.numUpdatePartitions`
   + default: `1`
   + description: This determines the number update streams (consisting of inserts and deletes) for the Interactive workload. 
 
-`bi` mode only parameters
-* 
+`bi` mode only parameters:
+* `ldbc.snb.datagen.mode.bi.batches`
+  + default: `1`
+  + options: TODO: determine whether batches should be specified in size e.g. `5` or by time granularity e.g. `month`
+  + description: This determines the number and size of batches in the BI workload
 * `ldbc.snb.datagen.mode.bi.deleteType`
   + default: `simple`
   + options: `simple` `complex`
   + description: This determines the type of delete operation included in the batches. 
+
+`graphalytics` mode only parameters
+* `ldbc.snb.datagen.generator.distribution.degreeDistribution`
+  + default:`ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution`
+  + options: TODO 
+  + description: TODO
 
 ## Internal Parameters
 
@@ -65,7 +61,7 @@ These should are determined by the `ldbc.snb.datagen.generator.scaleFactor`
 * `ldbc.snb.datagen.generator.deltaTime`
 + default: `10000` 
 + description: the minimum time between two operations
-+ TODO: needs change to delta in code
++ TODO: need to change to delta in code
 
 TODO: document these
 * `ldbc.snb.datagen.serializer.endlineSeparator`
@@ -80,4 +76,14 @@ TODO: document these
   + `python`
 * ldbc.snb.datagen.parametergenerator.parameters
   + `true`
-
+* `ldbc.snb.datagen.generator.knowsGenerator`
+  + default: `ldbc.snb.datagen.generator.generators.knowsgenerators.DistanceKnowsGenerator`
+* `ldbc.snb.datagen.generator.person.similarity`
+  + default: `ldbc.snb.datagen.entities.dynamic.person.similarity.GeoDistanceSimilarity`
+* `ldbc.snb.datagen.serializer.compressed`
+  + default: `false`
+* `ldbc.snb.datagen.serializer.socialNetworkDir`
+  + default: `./social_network`
+  + description TODO this might be a duplicate with `outputDir`
+* `ldbc.snb.datagen.serializer.hadoopDir`
+  + default: `./hadoop`
