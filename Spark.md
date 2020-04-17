@@ -16,6 +16,17 @@ The `params.ini` file contains the following options:
   + options: `CsvBasic` `CsvMergeForeign` `CsvComposite` `CsvCompositeMergeForeign`
   + description: This determines the serialization format of the data
 
+ldbc.snb.datagen.generator.numThreads:1
+ldbc.snb.datagen.serializer.outputDir:./test_data/
+
+TODO: determine whether these should be internal or user facing 
+ldbc.snb.datagen.generator.distribution.degreeDistribution:ldbc.snb.datagen.generator.distribution.FacebookDegreeDistribution
+ldbc.snb.datagen.generator.knowsGenerator:ldbc.snb.datagen.generator.generators.knowsgenerators.DistanceKnowsGenerator
+ldbc.snb.datagen.generator.person.similarity:ldbc.snb.datagen.entities.dynamic.person.similarity.GeoDistanceSimilarity
+ldbc.snb.datagen.serializer.compressed:false
+ldbc.snb.datagen.serializer.socialNetworkDir:./social_network
+ldbc.snb.datagen.serializer.hadoopDir:./hadoop
+
 `interactive` mode only parameters
 * `ldbc.snb.datagen.mode.bi.batches`
   + default: `1`
@@ -33,4 +44,17 @@ The `params.ini` file contains the following options:
   + description: This determines the type of delete operation included in the batches. 
 
 ## Internal Parameters
+
+These should be set by the scale factor 
+ldbc.snb.datagen.generator.numPersons:10000
+ldbc.snb.datagen.generator.startYear:2010
+ldbc.snb.datagen.generator.numYears:3
+
+ldbc.snb.datagen.generator.deltaTime:10000
+ldbc.snb.datagen.serializer.endlineSeparator:false
+ldbc.snb.datagen.serializer.dateFormatter:ldbc.snb.datagen.util.formatter.StringDateFormatter
+ldbc.snb.datagen.util.formatter.StringDateFormatter.dateTimeFormat:yyyy-MM-dd'T'HH:mm:ss.SSS+00:00
+ldbc.snb.datagen.util.formatter.StringDateFormatter.dateFormat:yyyy-MM-dd
+ldbc.snb.datagen.parametergenerator.python:python
+ldbc.snb.datagen.parametergenerator.parameters:true
 
