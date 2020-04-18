@@ -22,16 +22,16 @@ The `params.ini` file contains the following options:
   + description: determines the number of threads Hadoop using TODO: different now using Spark?
 
 `interactive` mode only parameters:
-* `ldbc.snb.datagen.serializer.numUpdatePartitions`
+* `generator.mode.interactive.numUpdateStreams`
   + default: `1`
   + description: determines the number update streams (consisting of inserts and deletes) for the Interactive workload. 
 
 `bi` mode only parameters:
-* `ldbc.snb.datagen.mode.bi.batches`
+* `generator.mode.bi.batches`
   + default: `month`
   + options: `day` `month` `quarter`
   + description: determines batch time granularity
-* `ldbc.snb.datagen.mode.bi.deleteType`
+* `generator.mode.bi.deleteType`
   + default: `simple`
   + options: `simple` `complex`
   + description: determines delete operation type included in the batches. 
@@ -72,10 +72,6 @@ TODO: document these
   + default: `yyyy-MM-dd'T'HH:mm:ss.SSS+00:00`
 * `ldbc.snb.datagen.util.formatter.StringDateFormatter.dateFormat`
   + `yyyy-MM-dd`
-* `ldbc.snb.datagen.parametergenerator.python`
-  + `python`
-* ldbc.snb.datagen.parametergenerator.parameters
-  + `true`
 * `ldbc.snb.datagen.generator.knowsGenerator`
   + default: `ldbc.snb.datagen.generator.generators.knowsgenerators.DistanceKnowsGenerator`
 * `ldbc.snb.datagen.generator.person.similarity`
