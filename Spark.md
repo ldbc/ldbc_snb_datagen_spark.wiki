@@ -30,11 +30,11 @@ The `params.ini` file contains the following options:
 * `ldbc.snb.datagen.mode.bi.batches`
   + default: `month`
   + options: `day` `month` `quarter`
-  + description: determines whether batches time granularity
+  + description: determines batch time granularity
 * `ldbc.snb.datagen.mode.bi.deleteType`
   + default: `simple`
   + options: `simple` `complex`
-  + description: determines the type of delete operation included in the batches. 
+  + description: determines delete operation type included in the batches. 
 
 `graphalytics` mode only parameters
 * `ldbc.snb.datagen.generator.distribution.degreeDistribution`
