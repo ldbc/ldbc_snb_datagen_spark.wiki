@@ -19,10 +19,14 @@ The `params.ini` file contains the following options:
   + default: `1`
   + description: determines the number of threads Hadoop using TODO: different now using Spark?
 
+### Interactive
+
 `interactive` mode only parameters:
 * `generator.mode.interactive.numUpdateStreams`
   + default: `1`
   + description: determines the number update streams (consisting of inserts and deletes) for the Interactive workload. 
+
+### BI
 
 `bi` mode only parameters:
 * `generator.mode.bi.batches`
@@ -33,6 +37,8 @@ The `params.ini` file contains the following options:
   + default: `simple`
   + options: `simple` `complex`
   + description: determines delete operation type included in the batches. 
+
+### Graphalytics
 
 `graphalytics` mode only parameters
 * `generator.scaleFactor`
@@ -77,7 +83,6 @@ These are determined by `generator.scaleFactor`
   + default: `GeoDistance`
   + options: `GeoDistance` `Interests`
   + description:
-
 
 ### Hadoop
 * `hadoop.serializer.compressed`
