@@ -225,7 +225,7 @@ Error: java.lang.RuntimeException: java.io.FileNotFoundException: File does not 
 
 ### Additional settings
 
-You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on job counters (`mapreduce.job.counters.limitmapreduce.job.counters.limit`) but they might as well cause problems. I don't have anything conclusive yet (Gabor).
+You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on job counters (`mapreduce.job.counters.limitmapreduce.job.counters.limit`) in the `mapred-site.xml` Hadoop configuration file.
 
 ```xml
 <property>
@@ -239,3 +239,5 @@ You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on j
   <value>20000</value>
 </property>
 ```
+
+However, these settings might have caused random crashes for our previous setups so use them with caution.
